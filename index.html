@@ -1,7 +1,115 @@
 <!DOCTYPE html>
-<html>
-    <body>
-        <h1> Hello World</h1>
-        <p>I'm hosted with GitHub Pages</p>
-    </body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anika's homepage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0.5
+            padding: 0.5;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+        header {
+            background: #a6b9ac;
+            color: #434343;
+            padding: 1em 0;
+        }
+        header h1 {
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline;
+            margin-right: 15px;
+        }
+        nav ul li a {
+            color: #606060;
+            text-decoration: none;
+        }
+        .hero {
+            background: #f4f4f4;
+            padding: 2em 0;
+            text-align: center;
+        }
+        .hero h2 {
+            margin: 0;
+            font-size: 2em;
+        }
+        .hero p {
+            margin-top: 0.5em;
+            font-size: 1.2em;
+        }
+        .content {
+            margin: 2em 0;
+        }
+        .content h2 {
+            margin-bottom: 0.5em;
+        }
+        footer {
+            background: #333;
+            color: #fff;
+            padding: 1em 0;
+            text-align: center;
+        }
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Anika's Homepage</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#professional">Professional</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="test/test.html">Web testing</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Home</h2>
+            <p>Think of something better to put here</p>
+        </div>
+    </section>
+    
+    <section id="about" class="content container">
+        <h2>About Me</h2>
+        <p>I am anika.</p>
+    </section>
+    
+    <section id="professional" class="content container">
+        <h2>You are here for something serious.</h2>
+        <p>If you are here for something serious, like a job or research or school, please go to the "professional" tab.</p>
+    </section>
+    
+    <section id="contact" class="content container">
+        <h2>Contact</h2>
+        <p>If you have any questions, please don't reach out. Unless you are under the "professional" category. In that case go to the other tab and ignore what I just said. </p>
+    </section>
+    
+    <section id="test" class="content container">
+        <h2>Testing page</h2>
+        <p>This is where I have fun with websites. Who knows? You might find some fun puzzles here...</p>
+    </section>
+
+    <footer>
+        <p>&copy; Theres no copyright. I don't think I have any rights reserved. Oh, and to any hackers: no, I did not share any personal information here.</p>
+    </footer>
+</body>
 </html>
