@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ultra Wide Scroll</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      font-family: sans-serif;
+    }
+
+    #scroll-container {
+      display: flex;
+      width: 300vw; /* 3 columns, each 100vw */
+      height: 100vh;
+    }
+
+    .column {
+      width: 100vw;
+      height: 100vh;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      border-right: 1px solid #ccc;
+    }
+
+    #wrapper {
+      overflow-x: scroll;
+      overflow-y: hidden;
+      width: 100vw;
+      height: 100vh;
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="wrapper">
+    <div id="scroll-container">
+      <div class="column">A</div>
+      <div class="column">B</div>
+      <div class="column">C</div>
+    </div>
+  </div>
+
+  <script>
+    const wrapper = document.getElementById('wrapper');
+    let scrollDirection = 0;
+    let scrollScalar = 1;
+    const widthboundary = 0.3;
+    function updateScrollDirection(e) {
+        const x = e.clientX;
+        const width = window.innerWidth;
+
+        if (x < width * widthboundary) {
+            scrollDirection = -1; // scroll left
+            scrollScalar = (widthboundary - x/width) / widthboundary;
+            // console.log(scrollScalar);
+        } else if (x > width * (1 - widthboundary)) {
+            scrollDirection = 1; // scroll right
+            scrollScalar = (x/width - (1-widthboundary)) / widthboundary;
+            // console.log(scrollScalar);
+        } else {
+            scrollDirection = 0; // do nothing
+        }
+    }
+
+    document.addEventListener('mousemove', updateScrollDirection);
+
+    function scrollLoop() {
+        if (scrollDirection !== 0) {
+            wrapper.scrollLeft += scrollDirection * 20 * scrollScalar; // adjust speed here
+        }
+        requestAnimationFrame(scrollLoop);
+    }
+
+    scrollLoop();
+  </script>
+
+</body>
+</html>

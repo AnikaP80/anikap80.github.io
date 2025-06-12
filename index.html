@@ -1,138 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anika Patel</title>
+    <meta charset="UTF-8">
+    <title>Loading Page</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #loading, #complete, #home {
+            display: none;
+        }
+        #loading {
+            display: block;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <h1>Hi, I'm Anika Patel</h1>
-    <p>I'm a CS + chemistry student building robots, writing code, and exploring the ethics of AI.</p>
-    <nav>
-      <a href="#about">About</a> |
-      <a href="#projects">Projects</a> |
-      <a href="#resume">Resume</a> |
-      <a href="pages/blog.html">Blog</a> |
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+    <div id="loading">loading .</div>
+    <div id="complete">complete!</div>
+    <div id="home">
+        <h1>Home Page</h1>
+        <p>Welcome to the site.</p>
+    </div>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <p>
-      I'm an honors student at Georgia Tech pursuing a BS/MS in Computer Science with a minor in Chemistry and Biochemistry. I specialize in embedded systems, systems architecture, and real-time robotics, and I love blending code with real-world impact.
-    </p>
-    <p>
-      I've built autonomous robots, optimized public transit systems, designed surgical exoskeletons, and more. My projects often live at the intersection of hardware, code, and computation.
-    </p>
-    <p>
-      Outside of tech, I've been a violinist since age 3, speak fluent German, and hold a fourth-degree black belt in Taekwondo.
-    </p>
-  </section>
-
-  <section id="projects">
-    <h2>Projects and Experience</h2>
-
-    <h3>Wibble - Autonomous Pet Robot</h3>
-    <p>
-      I'm leading the design and development of a mobile robot pet using ROS2 and embedded Linux on a Raspberry Pi 5. Wibble uses LIDAR and camera input to perceive its surroundings and is gradually developing social and interactive behavior.
-    </p>
-    <p>
-      I'm implementing a chatbot using TensorFlow and reinforcement learning, despite memory and data constraints on edge hardware. The perception stack uses OpenCV for image processing and object detection.
-    </p>
-    <p><strong>Tools:</strong> ROS2, Python, C++, OpenCV, TensorFlow, Embedded Linux</p>
-
-    <h3>Embedded Software Intern @ Vermeer</h3>
-    <p>
-      I built a real-time ROS2 simulation in Gazebo and deployed over 20 ROS2 nodes to a ruggedized industrial computer with no internet access. I fused GPS, IMU, and odometry data using an Extended Kalman Filter and created global/local costmaps from LIDAR data to enable autonomous navigation.
-    </p>
-    <p>
-      I also configured kernel and networking settings manually and built custom power hardware to ensure consistent startup in harsh environments.
-    </p>
-    <p><strong>Tools:</strong> ROS2, C++, Python, Gazebo, EKF, LIDAR, Embedded Linux</p>
-
-    <h3>3D Tour Video Generator – Wolfram Research</h3>
-    <p>
-      I designed a multithreaded video generation function for navigating 3D objects from keyframe inputs, now published in the Wolfram Language. I also built effects like zoom and angle transitions using vector manipulation and masking techniques.
-    </p>
-    <p><a href="https://reference.wolfram.com/language/ref/Tour3DVideo.html">Published function here</a></p>
-    <p><strong>Tools:</strong> Wolfram Language, 3D Graphics, Functional Programming, Multithreading</p>
-
-    <h3>Partial Exoskeleton for Knee Surgery Recovery</h3>
-    <p>
-      I led independent engineering research to create a partial exoskeleton that reduces joint load after total knee replacement surgery. I used CAD tools like Fusion 360 and manufacturing tools like laser cutters, saws, and 3D printers to create physical prototypes.
-    </p>
-    <p><strong>Tools:</strong> 3D Modeling, Mechanical Prototyping, Biomedical Research</p>
-
-    <h3>Weather Science Self-Study Curriculum</h3>
-    <p>
-      I designed a detailed self-study curriculum to dive into meteorology, including pressure systems, thermodynamics, and numerical modeling. The plan draws on academic PDFs, research papers, and open-source data tools.
-    </p>
-
-    <h3>Optimizing Urban Transit Routes</h3>
-    <p>
-      I built an algorithm to optimize city bus routes by identifying passenger clusters and constructing a minimum spanning tree for routing. The project was inspired by real-world transit challenges and emphasizes accessibility and efficiency.
-    </p>
-
-    <h3>Google Maps + Wordle Web App</h3>
-    <p>
-      As part of a team project, I helped develop two full-stack web apps: one for restaurant discovery using Google Maps and ChatGPT API, and one that lets users play Wordle. I served as Scrum Master and managed team workflows with Git and Jira.
-    </p>
-    <p><strong>Tools:</strong> React, Java, Git, Jira, ChatGPT API</p>
-  </section>
-
-  <section id="resume">
-    <h2>Resume</h2>
-    <p>You can <a href="AnikaPatel_Resume.pdf" download>download my resume here</a>.</p>
-
-    <h3>Education</h3>
-    <p>
-      <strong>Georgia Institute of Technology</strong><br/>
-      BS/MS in Computer Science – Theory, Systems & Architecture Threads<br/>
-      Minor in Chemistry & Biochemistry | Honors Program | GPA: 4.0<br/>
-      Expected Graduation: BS (May 2026), MS (May 2027)
-    </p>
-
-    <h3>Skills</h3>
-    <ul>
-      <li>Languages: Python, C++, Bash, Java, Wolfram Language, YAML, XML, Assembly</li>
-      <li>Frameworks: ROS2, TensorFlow, OpenCV, Docker, Gazebo</li>
-      <li>Tools: Git, Fusion 360, Unity, Blender, R Studio</li>
-      <li>Systems: Embedded Linux, Networking, Architecture, Circuits</li>
-      <li>Lab: 3D Printing, Additive Manufacturing, Cell Culture, Chemical Titration</li>
-      <li>Languages Spoken: Native English, Fluent German (Gold on National German Exam)</li>
-    </ul>
-  </section>
-
-  <section id="blog">
-    <h2>Blog</h2>
-
-    <h3>Inside Wibble: What It's Like Building a Robot From Scratch</h3>
-    <p>
-      From ROS2 headaches to camera calibration to chatbot memory limits, here's what I've learned while building an autonomous robot companion.
-    </p>
-
-    <h3>Learn weather!</h3>
-    <p>
-      I wanted to understand weather forecasting from first principles, so I created my own learning plan. Here's how I approached it.
-    </p>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email me at: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
-    <p>Connect with me:</p>
-    <ul>
-      <li><a href="https://github.com/yourusername">GitHub</a></li>
-      <li><a href="https://linkedin.com/in/yourusername">LinkedIn</a></li>
-    </ul>
-  </section>
-
-  <footer>
-    <p>© Anika Patel 2025. All rights reserved.</p>
-  </footer>
+    <script src="animations/loading.js"></script>
 
 </body>
 </html>

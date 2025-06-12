@@ -3,4 +3,4 @@ test
 this is sample text. 
 ### Subtitle
 
-![construction helmet](assets/image.png)
+![construction helmet](assets/construction.png)

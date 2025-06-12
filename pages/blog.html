@@ -10,63 +10,56 @@
 
   <header>
     <h1>Blog</h1>
+    <nav>
+        <a href="home.html">Home</a> |
+        <a href="#about">About</a> |
+        <a href="#projects">Projects</a> |
+        <a href="#resume">Resume</a> |
+        <a href="blog.html">Blog</a> |
+        <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <section id="blog-posts">
     <article>
-      <h2>Inside Wibble: What It’s Like Building a Robot From Scratch</h2>
+        <h2>Inside Wibble: What It's Like Building a Robot From Scratch</h2>
 
-      <h3>ros2-setup</h3>
-      <pre id="ros2-setup-content">Loading...</pre>
+        <h3>ros2-setup</h3>
+        <pre id="ros2-setup-content">Loading...</pre>
 
-      <h3>perception-testing</h3>
-      <pre id="perception-testing-content">Loading...</pre>
+        <h3>perception-testing</h3>
+        <pre id="perception-testing-content">Loading...</pre>
     </article>
 
     <article>
-      <h2>Why I Built My Own Weather Science Curriculum</h2>
+        <h2>Why I Built My Own Weather Science Curriculum</h2>
 
-      <h3>week-1-overview</h3>
-      <pre id="week-1-overview-content">Loading...</pre>
+        <h3>week-1-overview</h3>
+        <pre id="week-1-overview-content">Loading...</pre>
 
-      <h3>numerical-models</h3>
-      <pre id="numerical-models-content">Loading...</pre>
+        <h3>numerical-models</h3>
+        <pre id="numerical-models-content">Loading...</pre>
     </article>
   </section>
 
-  <!-- <section>
-    <button onclick="addNewPost()">+ Add New</button>
-  </section> -->
-
   <script>
     const subposts = [
-      "ros2-setup",
-      "perception-testing",
-      "data-ethics",
-      "bias-and-risk",
-      "week-1-overview",
-      "numerical-models"
+        { id: "ros2-setup", folder: "wibble" },
+        { id: "perception-testing", folder: "wibble" },
+        { id: "week-1-overview", folder: "weather" },
+        { id: "numerical-models", folder: "weather" }
     ];
 
-    subposts.forEach(id => {
-      fetch(`blog-posts/${id}.md`)
-        .then(response => response.ok ? response.text() : Promise.reject("File not found"))
-        .then(text => {
-          document.getElementById(`${id}-content`).innerHTML = marked.parse(text);
-        })
-        .catch(err => {
-          document.getElementById(`${id}-content`).textContent = "[Content missing]";
-        });
+    subposts.forEach(({id, folder}) => {
+        fetch(`blog-posts/${folder}/${id}.md`)
+            .then(response => response.ok ? response.text() : Promise.reject("File not found"))
+            .then(text => {
+            document.getElementById(`${id}-content`).innerHTML = marked.parse(text);
+            })
+            .catch(err => {
+            document.getElementById(`${id}-content`).textContent = "[Content missing]";
+            });
     });
-
-    // function addNewPost() {
-    //   const title = prompt("Enter new subpost filename (e.g., 'my-new-subpost'):");
-    //   if (!title) return;
-
-    //   fetch(title + ".md", { method: "PUT", body: "" }) // Does nothing in browser; for dev workflow
-    //     .then(() => alert("Created (in dev tools or file system)"))
-    //     .catch(() => alert("Please create the file manually: " + title + ".md"));
-    // }
   </script>
 
 </body>
