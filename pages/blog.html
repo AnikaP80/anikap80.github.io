@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Blog</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 <body>
 
@@ -33,9 +34,9 @@
     </article>
   </section>
 
-  <section>
+  <!-- <section>
     <button onclick="addNewPost()">+ Add New</button>
-  </section>
+  </section> -->
 
   <script>
     const subposts = [
@@ -48,24 +49,24 @@
     ];
 
     subposts.forEach(id => {
-      fetch(`${id}.md`)
+      fetch(`blog-posts/${id}.md`)
         .then(response => response.ok ? response.text() : Promise.reject("File not found"))
         .then(text => {
-          document.getElementById(`${id}-content`).textContent = text;
+          document.getElementById(`${id}-content`).innerHTML = marked.parse(text);
         })
         .catch(err => {
           document.getElementById(`${id}-content`).textContent = "[Content missing]";
         });
     });
 
-    function addNewPost() {
-      const title = prompt("Enter new subpost filename (e.g., 'my-new-subpost'):");
-      if (!title) return;
+    // function addNewPost() {
+    //   const title = prompt("Enter new subpost filename (e.g., 'my-new-subpost'):");
+    //   if (!title) return;
 
-      fetch(title + ".md", { method: "PUT", body: "" }) // Does nothing in browser; for dev workflow
-        .then(() => alert("Created (in dev tools or file system)"))
-        .catch(() => alert("Please create the file manually: " + title + ".md"));
-    }
+    //   fetch(title + ".md", { method: "PUT", body: "" }) // Does nothing in browser; for dev workflow
+    //     .then(() => alert("Created (in dev tools or file system)"))
+    //     .catch(() => alert("Please create the file manually: " + title + ".md"));
+    // }
   </script>
 
 </body>
