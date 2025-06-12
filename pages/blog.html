@@ -25,20 +25,17 @@
         <h2>Inside Wibble: What It's Like Building a Robot From Scratch</h2>
 
         <h3>ros2-setup</h3>
-        <pre id="ros2-setup-content">Loading...</pre>
+        <div id="ros2-setup-content">Loading...</div>
 
         <h3>perception-testing</h3>
-        <pre id="perception-testing-content">Loading...</pre>
+        <div id="perception-testing-content">Loading...</div>
     </article>
 
     <article>
-        <h2>Why I Built My Own Weather Science Curriculum</h2>
-
-        <h3>week-1-overview</h3>
-        <pre id="week-1-overview-content">Loading...</pre>
-
-        <h3>numerical-models</h3>
-        <pre id="numerical-models-content">Loading...</pre>
+        <h2>Learning the weather</h2>
+        <div id="weather-introduction-content">Loading...</div>
+        <div id="weather-basics-content">Loading...</div>
+        <div id="weather-fronts-content">Loading...</div>
     </article>
   </section>
 
@@ -47,17 +44,19 @@
         { id: "ros2-setup", folder: "wibble" },
         { id: "perception-testing", folder: "wibble" },
         { id: "week-1-overview", folder: "weather" },
-        { id: "numerical-models", folder: "weather" }
+        { id: "introduction", folder: "weather"},
+        { id: "basics", folder: "weather"},
+        { id: "fronts", folder: "weather"}
     ];
 
     subposts.forEach(({id, folder}) => {
         fetch(`blog-posts/${folder}/${id}.md`)
             .then(response => response.ok ? response.text() : Promise.reject("File not found"))
             .then(text => {
-            document.getElementById(`${id}-content`).innerHTML = marked.parse(text);
+            document.getElementById(`${folder}-${id}-content`).innerHTML = marked.parse(text);
             })
             .catch(err => {
-            document.getElementById(`${id}-content`).textContent = "[Content missing]";
+            document.getElementById(`${folder}-${id}-content`).textContent = "[Content missing]";
             });
     });
   </script>
