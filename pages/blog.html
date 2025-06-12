@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog</title>
+</head>
+<body>
+
+  <header>
+    <h1>Blog</h1>
+  </header>
+
+  <section id="blog-posts">
+    <article>
+      <h2>Inside Wibble: What It’s Like Building a Robot From Scratch</h2>
+
+      <h3>ros2-setup</h3>
+      <pre id="ros2-setup-content">Loading...</pre>
+
+      <h3>perception-testing</h3>
+      <pre id="perception-testing-content">Loading...</pre>
+    </article>
+
+    <article>
+      <h2>Why I Built My Own Weather Science Curriculum</h2>
+
+      <h3>week-1-overview</h3>
+      <pre id="week-1-overview-content">Loading...</pre>
+
+      <h3>numerical-models</h3>
+      <pre id="numerical-models-content">Loading...</pre>
+    </article>
+  </section>
+
+  <section>
+    <button onclick="addNewPost()">+ Add New</button>
+  </section>
+
+  <script>
+    const subposts = [
+      "ros2-setup",
+      "perception-testing",
+      "data-ethics",
+      "bias-and-risk",
+      "week-1-overview",
+      "numerical-models"
+    ];
+
+    subposts.forEach(id => {
+      fetch(`${id}.md`)
+        .then(response => response.ok ? response.text() : Promise.reject("File not found"))
+        .then(text => {
+          document.getElementById(`${id}-content`).textContent = text;
+        })
+        .catch(err => {
+          document.getElementById(`${id}-content`).textContent = "[Content missing]";
+        });
+    });
+
+    function addNewPost() {
+      const title = prompt("Enter new subpost filename (e.g., 'my-new-subpost'):");
+      if (!title) return;
+
+      fetch(title + ".md", { method: "PUT", body: "" }) // Does nothing in browser; for dev workflow
+        .then(() => alert("Created (in dev tools or file system)"))
+        .catch(() => alert("Please create the file manually: " + title + ".md"));
+    }
+  </script>
+
+</body>
+</html>
