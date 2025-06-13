@@ -5,6 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Blog</title>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    .Dropdown {
+      position: relative;
+      display: block;
+    }
+
+    #Dropdown-Button {
+      position: relative; 
+      display: block;
+    }
+
+    .Dropdown-Menu {
+      display: none;
+      background-color: white;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .Dropdown:hover .Dropdown-Menu{
+      display: block;
+    }
+  </style>
 </head>
 <body>
 
@@ -20,6 +42,7 @@
     </nav>
   </header>
 
+  
   <section id="blog-posts">
     <article>
         <h2>Inside Wibble: What It's Like Building a Robot From Scratch</h2>
@@ -33,33 +56,30 @@
 
     <article>
         <h2>Learning the weather</h2>
-        <div id="weather-introduction-content">Loading...</div>
-        <div id="weather-basics-content">Loading...</div>
-        <div id="weather-fronts-content">Loading...</div>
+        <div class="Dropdown">
+          <button id="DropDown-Button">Introduction</button>
+              <div class="Dropdown-Menu">
+                <div id="weather-introduction-content">Loading...</div>
+              </div>
+        </div>
+
+        <div class="Dropdown">
+          <button id="DropDown-Button">Basics</button>
+              <div class="Dropdown-Menu">
+                <div id="weather-basics-content">Loading...</div>
+              </div>
+        </div>
+
+        <div class="Dropdown">
+          <button id="DropDown-Button">Fronts</button>
+              <div class="Dropdown-Menu">
+                <div id="weather-fronts-content">Loading...</div>
+              </div>
+        </div>
     </article>
   </section>
 
-  <script>
-    const subposts = [
-        { id: "ros2-setup", folder: "wibble" },
-        { id: "perception-testing", folder: "wibble" },
-        { id: "week-1-overview", folder: "weather" },
-        { id: "introduction", folder: "weather"},
-        { id: "basics", folder: "weather"},
-        { id: "fronts", folder: "weather"}
-    ];
-
-    subposts.forEach(({id, folder}) => {
-        fetch(`blog-posts/${folder}/${id}.md`)
-            .then(response => response.ok ? response.text() : Promise.reject("File not found"))
-            .then(text => {
-            document.getElementById(`${folder}-${id}-content`).innerHTML = marked.parse(text);
-            })
-            .catch(err => {
-            document.getElementById(`${folder}-${id}-content`).textContent = "[Content missing]";
-            });
-    });
-  </script>
+  <script src="blog-scripts/loadtext.js"> </script>
 
 </body>
 </html>

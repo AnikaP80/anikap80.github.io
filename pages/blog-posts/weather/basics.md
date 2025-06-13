@@ -1,5 +1,3 @@
- display: grid;
-
 # Weather basics
 
 # Types of clouds
