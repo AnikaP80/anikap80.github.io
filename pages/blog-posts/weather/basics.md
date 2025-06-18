@@ -1,12 +1,12 @@
-# Weather basics
+# Weather basics - types of clouds
 
-# Types of clouds
+The core part of learning weather is knowing what each cloud represents. When do they show? What future weather can we expect?
 
 ## Stratus
 
-- Flat, grey, thick-blanket, low-level
-- Steady ligh showers or drizzle
-- “Fog is a stratus cloud” - NASA
+Stratus clouds are characterized by a thick, flat, grey blanket hanging relatively low in the sky. You may experience a light drizzle or mist. 
+
+NASA states that "fog is a stratus cloud," which helps provide insight into how they are formed. Stratus clouds are formed by a breeze raising humid air, which you will find in direct contrast to other clouds below. This is also why stratus clouds won't give way to heavy rain. 
 
 ![image](assets/weather-introduction/image.png)
 
@@ -14,9 +14,9 @@
 
 ### Nimbostratus
 
-- uniformly gray and damp
-- mid to low altitude
-- rain for hours rather than short bursts
+Nimbostratus clouds are also uniformly grey and damp, very similar to stratus clouds. They are usually mid to low altitude and rain for hours rather than in short bursts. 
+
+These are formed by a moist layer of air slowly rising until it reaches condensation altitude. A source I found states that "because there is no inversion present, it continues to rise as a layer enough to produce light precipitation." I'll go over that in later posts. 
 
 ![nimbostratus](assets/weather-introduction/image-1.png)
 
