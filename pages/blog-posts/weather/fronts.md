@@ -5,7 +5,7 @@
 
 ## Warm front
 
-![alt text](dist/assets/weather-fronts/image.png)
+![alt text](/dist/assets/weather-fronts/image.png)
 
 - rain 4 hours before arrival
 - warm pushes colder air
@@ -15,7 +15,7 @@
 
 ## Cold front
 
-![alt text](dist/assets/weather-fronts/image-1.png)
+![alt text](/dist/assets/weather-fronts/image-1.png)
 
 - cold air is denser, pushes warmer air away
 - cold air moves much faster than warm air
@@ -26,16 +26,16 @@
 
 ## Stationary front
 
-![alt text](dist/assets/weather-fronts/image-2.png)
+![alt text](/dist/assets/weather-fronts/image-2.png)
 
 - rain, wind
 - unmovving fronts
 
 ## Occluded front
 
-![alt text](dist/assets/weather-fronts/image-4.png)
+![alt text](/dist/assets/weather-fronts/image-4.png)
 
 - Warm front followed by cold front, cold overtakes warm → occluded
 - cumulonimbus or nimbostratus, change in wind direction, clearer and drier air
     
-![alt text](dist/assets/weather-fronts/image-3.png)
+![alt text](/dist/assets/weather-fronts/image-3.png)
