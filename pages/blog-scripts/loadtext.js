@@ -4,7 +4,8 @@ const subposts = [
         { id: "week-1-overview", folder: "weather" },
         { id: "introduction", folder: "weather"},
         { id: "basics", folder: "weather"},
-        { id: "fronts", folder: "weather"}
+        { id: "fronts", folder: "weather"},
+        { id: "temp", folder: "weather"}
     ];
 
     subposts.forEach(({id, folder}) => {
