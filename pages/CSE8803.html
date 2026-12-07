@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSE 8803 – Beyond Demographics</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 760px; margin: 0 auto; padding: 1rem 1.25rem 3rem; line-height: 1.5; color: #222; }
+    nav { font-family: sans-serif; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: 0.25rem; }
+    .course { font-family: sans-serif; color: #555; margin-top: 0; }
+    h2 { font-family: sans-serif; font-size: 1.15rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; margin-top: 2rem; }
+    .members { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .member { text-align: center; font-family: sans-serif; }
+    .member img { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; background: #ddd; display: block; margin-bottom: 0.4rem; }
+    .links { font-family: sans-serif; display: flex; gap: 0.75rem; flex-wrap: wrap; padding: 0; list-style: none; }
+    .links a { display: inline-block; padding: 0.4rem 0.8rem; border: 1px solid #2b5797; border-radius: 4px; text-decoration: none; color: #2b5797; }
+    .links a:hover { background: #2b5797; color: #fff; }
+    .summary p { margin: 0 0 0.8rem; }
+    table { border-collapse: collapse; width: 100%; font-family: sans-serif; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #ddd; }
+    th { background: #f2f2f2; }
+    td.num { white-space: nowrap; font-weight: bold; }
+    ul.results li { margin-bottom: 0.4rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="home.html">Home</a> |
+      <a href="CSE8803.html">CSE 8803</a> |
+      <a href="cs6750.html">CS 6750</a>
+    </nav>
+    <h1>Beyond Demographics: Can Commuting Networks Improve Small-Area Estimates of Travel and COVID-19?</h1>
+    <p class="course">CSE 8803 Data Science for Epidemiology · Georgia Institute of Technology</p>
+  </header>
+
+  <section>
+    <h2>Team</h2>
+    <div class="members">
+      <div class="member">
+        Anika Patel
+      </div>
+      <div class="member">
+        Purna Saha
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Materials</h2>
+    <ul class="links">
+      <li><a href="../assets/cse8803/report.pdf">Write-up (PDF)</a></li>
+      <li><a href="../assets/cse8803/code.tar.gz">Software (tar.gz)</a></li>
+      <li><a href="../assets/cse8803/slides.pdf">Presentation slides</a></li>
+      <li><a href="../assets/cse8803/poster.pdf">Poster (PDF)</a></li>
+    </ul>
+  </section>
+
+  <section class="summary">
+    <h2>Summary</h2>
+    <p>
+      Neighborhood travel and health estimates usually rely on demographic transfer:
+      a national survey model applied to each area's census profile, with no links between areas.
+    </p>
+    <p>
+      We tested whether neighbor networks (shared borders or commuting flows) improve estimates of
+      weekday household vehicle miles traveled (VMT) in 1,753 California ZCTAs,
+      and of weekly COVID-19 cases in 58 counties.
+    </p>
+    <p>
+      Border neighbors worked best for VMT. Commuting neighbors helped only when filling in
+      missing COVID-19 weeks, where the disease itself travels along the network.
+    </p>
+  </section>
+
+  <section>
+    <h2>Key results</h2>
+    <ul class="results">
+      <li><strong>Location covariates</strong> cut VMT error 10% vs. demographic transfer (8.8 → 7.9 mi).</li>
+      <li><strong>Border neighbors</strong> gave the lowest VMT error (6.7 mi). Commuting neighbors raised it 17%, under every mean function.</li>
+      <li><strong>Fay–Herriot shrinkage</strong> changed error by ≤ 2%: with ~7 surveyed households per ZCTA, the survey earns little weight.</li>
+      <li><strong>ML mean functions</strong> (LightGBM, TabPFN, GNN) did not beat a linear mean.</li>
+      <li><strong>COVID-19:</strong> neighbors changed next-week forecast error by &lt; 1%, but commuting links beat borders by 7% when reconstructing missing weeks.</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr><th>Task</th><th>Comparison</th><th>Error metric</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>VMT (10% of households kept)</td><td>Commuting (M4) vs. borders (M3)</td><td>RMSE*</td><td class="num">+17%</td></tr>
+        <tr><td>COVID-19 next-week forecast</td><td>Neighbors vs. own cases only</td><td>Abs. log error</td><td class="num">&lt; 1%</td></tr>
+        <tr><td>COVID-19, 8 missing weeks</td><td>Commuting (B3) vs. borders (B2)</td><td>Abs. log error</td><td class="num">−7%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>
