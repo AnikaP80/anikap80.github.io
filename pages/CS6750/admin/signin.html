@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in – Admin – CS 6750</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="proto-bar" aria-label="Prototype">
+    <span>CS 6750 · Administrator view</span>
+    <span class="proto-actions">
+      <a href="../../CS6750.html">Back to overview</a>
+    </span>
+  </nav>
+
+  <main class="screen signin-screen">
+    <form class="card signin" id="signin" novalidate>
+      <div class="signin-head">
+        <p class="eyebrow">Greenhouse Mister</p>
+        <h1>Staff sign in</h1>
+        <p class="sub">Manage misting units, logs and public controls.</p>
+      </div>
+
+      <label class="field">
+        <span>Name</span>
+        <input type="text" id="name" name="name" value="John Doe" autocomplete="off" />
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="password" name="password" value="password123" autocomplete="off" />
+      </label>
+
+      <button type="submit" class="btn-solid primary signin-submit">Sign in</button>
+      <p class="signin-note">Prototype: any name and password will sign you in.</p>
+    </form>
+  </main>
+
+  <script type="module">
+    import { signIn } from "../assets/js/common.js";
+    document.getElementById("signin").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      signIn(document.getElementById("name").value);
+      location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

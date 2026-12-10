@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenhouse Mister – Public – CS 6750</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="proto-bar" aria-label="Prototype">
+    <span id="proto-label">CS 6750 · Public view</span>
+    <span class="proto-actions">
+      <button type="button" id="reset-demo">Reset demo</button>
+      <a href="../../CS6750.html">Back to overview</a>
+    </span>
+  </nav>
+
+  <main class="screen public">
+    <header class="pub-head">
+      <h1>Greenhouse Mister</h1>
+      <p class="clock" id="clock"></p>
+    </header>
+
+    <section class="card weather" aria-label="Weather">
+      <img class="icon" src="../assets/icons/weather.svg" width="180" height="180" alt="" />
+      <div class="content">
+        <p class="eyebrow">Weather</p>
+        <p class="temp" id="temp"></p>
+        <p class="cond" id="condition"></p>
+        <p class="extra" id="weather-extra"></p>
+      </div>
+    </section>
+
+    <section class="pub-status" aria-label="Unit status">
+      <div class="card pub-stat">
+        <div class="top"><img class="icon" src="../assets/icons/battery-lg.svg" width="72" height="72" alt="" /><p class="eyebrow">Battery</p></div>
+        <p class="value"><span class="num" id="battery"></span><span class="unit">%</span></p>
+        <p class="note" id="battery-note"></p>
+      </div>
+      <div class="card pub-stat">
+        <div class="top"><img class="icon" src="../assets/icons/water-lg.svg" width="72" height="72" alt="" /><p class="eyebrow">Water level</p></div>
+        <p class="value"><span class="num" id="water"></span><span class="unit">%</span></p>
+        <p class="note" id="water-note"></p>
+      </div>
+    </section>
+
+    <!-- State 1: controls hidden (default) -->
+    <section class="card mist-collapsed" id="mist-collapsed" aria-label="Mist" hidden>
+      <div class="summary-text">
+        <p class="eyebrow">Mist</p>
+        <p class="v" id="mist-summary"></p>
+      </div>
+      <button type="button" class="btn-adjust" id="open-controls">
+        <img class="icon" src="../assets/icons/adjust.svg" width="32" height="32" alt="" />Adjust mist
+      </button>
+    </section>
+
+    <!-- State 2: controls shown -->
+    <section class="card mist-expanded" id="mist-expanded" aria-label="Adjust mist" hidden>
+      <div class="panel-head">
+        <h2>Adjust mist</h2>
+        <button type="button" class="btn-done" id="close-controls">Done</button>
+      </div>
+      <div class="slider-group">
+        <div class="label-row">
+          <label for="frequency">Mist frequency</label>
+          <output for="frequency" id="frequency-out"></output>
+        </div>
+        <input type="range" class="range" id="frequency" min="0" step="1" />
+        <div class="scale"><span>Continuous</span><span>Disabled</span></div>
+      </div>
+      <div class="slider-group">
+        <div class="label-row">
+          <label for="strength">Mist strength</label>
+          <output for="strength" id="strength-out"></output>
+        </div>
+        <input type="range" class="range" id="strength" min="0" step="1" />
+        <div class="scale"><span>Light</span><span>Strong</span></div>
+      </div>
+    </section>
+
+    <!-- State 3: controls locked by admin -->
+    <section class="card mist-locked" id="mist-locked" aria-label="Mist" hidden>
+      <img class="icon" src="../assets/icons/lock-grey.svg" width="48" height="48" alt="" />
+      <div class="msg">
+        <strong>Mist controls are paused by staff</strong>
+        <span id="locked-summary"></span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="../assets/js/public.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All units – Admin – CS 6750</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="proto-bar" aria-label="Prototype">
+    <span>CS 6750 · Administrator view</span>
+    <span class="proto-actions">
+      <button type="button" id="reset-demo">Reset demo</button>
+      <a href="../../CS6750.html">Back to overview</a>
+    </span>
+  </nav>
+
+  <main class="screen">
+    <header class="page-head">
+      <div class="page-title">
+        <h1>All units</h1>
+        <p class="sub" id="updated"></p>
+      </div>
+      <a class="btn-outline" href="signin.html">Sign out</a>
+    </header>
+
+    <section class="summary" aria-label="Summary">
+      <div class="card"><p class="eyebrow sm">Units</p><p class="value" id="sum-units"></p></div>
+      <div class="card"><p class="eyebrow sm">Needs attention</p><p class="value tone-amber" id="sum-attention"></p></div>
+      <div class="card"><p class="eyebrow sm">Offline</p><p class="value tone-red" id="sum-offline"></p></div>
+      <div class="card"><p class="eyebrow sm">Water today</p><p class="value" id="sum-water"></p></div>
+    </section>
+
+    <div class="search-row">
+      <label class="search">
+        <img class="icon" src="../assets/icons/search.svg" width="22" height="22" alt="" />
+        <input type="search" id="search" placeholder="Search by ID or location" aria-label="Search by ID or location" />
+      </label>
+      <div class="filters" role="group" aria-label="Filter units">
+        <button type="button" class="pill-filter" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="pill-filter" data-filter="attention" aria-pressed="false">Needs attention</button>
+        <button type="button" class="pill-filter" data-filter="offline" aria-pressed="false">Offline</button>
+      </div>
+    </div>
+
+    <section class="card unit-list" id="unit-list" aria-label="Units"></section>
+  </main>
+
+  <script type="module" src="../assets/js/admin-units.js"></script>
+</body>
+</html>

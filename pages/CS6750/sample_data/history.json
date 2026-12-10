@@ -1,0 +1,30 @@
+{
+  "entries": [
+    { "unit": "01", "time": "2026-11-11T11:02", "actor": "Visitor", "change": "Frequency: every 20 → 15 min", "source": "Public display · On the unit" },
+    { "unit": "01", "time": "2026-11-11T10:47", "actor": "Visitor", "change": "Strength: Light → Medium", "source": "Public display · On the unit" },
+    { "unit": "01", "time": "2026-11-11T10:46", "actor": "Visitor", "change": "Frequency: every 30 → 20 min", "source": "Public display · On the unit" },
+    { "unit": "01", "time": "2026-11-10T16:20", "actor": "Admin", "change": "User controls re-enabled", "source": "J. Rivera · Admin dashboard" },
+    { "unit": "01", "time": "2026-11-10T08:05", "actor": "Admin", "change": "User controls disabled", "source": "J. Rivera · Admin dashboard" },
+    { "unit": "01", "time": "2026-11-10T07:58", "actor": "Visitor", "change": "Strength: Medium → Strong", "source": "Public display · On the unit" },
+    { "unit": "01", "time": "2026-11-09T15:31", "actor": "Visitor", "change": "Frequency: every 15 → 10 min", "source": "Public display · On the unit" },
+    { "unit": "01", "time": "2026-11-09T07:00", "actor": "System", "change": "Firmware 2.3.8 → 2.4.1", "source": "Auto · Scheduled update" },
+    { "unit": "01", "time": "2026-11-08T12:12", "actor": "Visitor", "change": "Strength: Strong → Medium", "source": "Public display · On the unit" },
+    { "unit": "01", "time": "2026-11-08T09:40", "actor": "Visitor", "change": "Frequency: every 10 → 15 min", "source": "Public display · On the unit" },
+    { "unit": "01", "time": "2026-11-08T08:00", "actor": "Admin", "change": "Default schedule: every 20 → 15 min", "source": "M. Chen · Admin dashboard" },
+    { "unit": "01", "time": "2026-11-08T07:55", "actor": "Admin", "change": "Low-water alert threshold: 20% → 25%", "source": "M. Chen · Admin dashboard" },
+    { "unit": "01", "time": "2026-10-03T10:30", "actor": "Visitor", "change": "Strength: Medium → Light", "source": "Public display · On the unit" },
+
+    { "unit": "02", "time": "2026-11-11T09:15", "actor": "Visitor", "change": "Frequency: every 15 → 20 min", "source": "Public display · On the unit" },
+    { "unit": "02", "time": "2026-11-09T07:00", "actor": "System", "change": "Firmware 2.3.8 → 2.4.1", "source": "Auto · Scheduled update" },
+
+    { "unit": "03", "time": "2026-11-10T17:40", "actor": "Visitor", "change": "Strength: Medium → Light", "source": "Public display · On the unit" },
+    { "unit": "03", "time": "2026-11-10T17:39", "actor": "Visitor", "change": "Frequency: every 15 → 30 min", "source": "Public display · On the unit" },
+
+    { "unit": "04", "time": "2026-11-11T10:58", "actor": "Visitor", "change": "Strength: Medium → Strong", "source": "Public display · On the unit" },
+    { "unit": "04", "time": "2026-11-11T10:57", "actor": "Visitor", "change": "Frequency: every 15 → 10 min", "source": "Public display · On the unit" },
+
+    { "unit": "06", "time": "2026-11-08T08:00", "actor": "Admin", "change": "Default schedule: every 20 → 15 min", "source": "M. Chen · Admin dashboard" },
+
+    { "unit": "07", "time": "2026-11-10T14:12", "actor": "Admin", "change": "User controls disabled", "source": "J. Rivera · Admin dashboard" }
+  ]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modification history – Admin – CS 6750</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="proto-bar" aria-label="Prototype">
+    <span>CS 6750 · Administrator view</span>
+    <span class="proto-actions">
+      <button type="button" id="reset-demo">Reset demo</button>
+      <a href="../../CS6750.html">Back to overview</a>
+    </span>
+  </nav>
+
+  <main class="screen">
+    <header class="page-head bottom">
+      <div class="page-title">
+        <a class="back-link" id="back" href="unit.html">
+          <img class="icon" src="../assets/icons/back.svg" width="20" height="20" alt="" /><span id="back-label">Unit</span>
+        </a>
+        <h1>Modification history</h1>
+        <p class="sub" id="page-sub"></p>
+      </div>
+      <button type="button" class="btn-outline sm" id="export">
+        <img class="icon" src="../assets/icons/download.svg" width="20" height="20" alt="" />Export CSV
+      </button>
+    </header>
+
+    <div class="filters" id="filters" role="group" aria-label="Filter entries"></div>
+
+    <div class="log-groups" id="log"></div>
+
+    <button type="button" class="load-more" id="load-more" hidden>Load older entries</button>
+  </main>
+
+  <script type="module" src="../assets/js/admin-history.js"></script>
+</body>
+</html>
