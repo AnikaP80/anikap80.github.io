@@ -1,10 +1,16 @@
-// Public kiosk screen. Covers the three Figma frames
-// "Public — controls hidden", "Public — controls shown" and "Public — controls locked by admin".
-import { loadData, recordChange, param, findUnit, longDate, clock12, wireResetButton, showLoadError } from "./common.js";
+// Public kiosk screen. Based on the Figma frames "Public — controls hidden / shown / locked by admin",
+// revised after the D3 evaluation: Off → Always on slider, Apply + confirmation, mist status line,
+// pause, staff contact, and distinct staff-lock / stopped / out-of-service states.
+import {
+  loadData, recordChange, param, findUnit, longDate, clock12, mistStatus, stepSlider, intervalMinutes,
+  wireResetButton, showLoadError,
+} from "./common.js";
 
 wireResetButton();
 
 const $ = (id) => document.getElementById(id);
+const PAUSE_MIN = 30;
+const VISITOR = "Public display · On the unit";
 
 try {
   const data = await loadData();
@@ -25,68 +31,116 @@ try {
   $("water-note").textContent = low ? "Refill soon" : "Tank OK";
   $("water-note").classList.toggle("tone-amber", low);
 
-  // ---- mist controls ----
-  const freq = $("frequency");
-  const strength = $("strength");
-  freq.max = data.frequencySteps.length - 1;
-  strength.max = data.strengthSteps.length - 1;
+  $("help-line").textContent = `Need help? Call ${data.contact.label}: ${data.contact.phone}`;
 
-  const summary = () => `${unit.mist.frequency} · ${unit.mist.strength}`;
-  let before = null; // settings when the panel was opened
+  const freq = stepSlider($("frequency"), $("frequency-out"), $("frequency-ticks"), data.frequencySteps);
+  const strength = stepSlider($("strength"), $("strength-out"), $("strength-ticks"), data.strengthSteps);
 
-  function syncSlider(input, out, steps) {
-    out.textContent = steps[input.value];
-    input.style.setProperty("--pct", `${(input.value / input.max) * 100}%`);
-  }
+  // ---- rendering ----
+  const settings = () =>
+    unit.mist.frequency === "Off" ? "Off" : `${unit.mist.frequency} · ${unit.mist.strength}`;
 
-  function show(state) {
+  function render() {
+    let state = "collapsed";
+    if (!unit.online) state = "out";
+    else if (unit.mist.stopped) state = "stopped";
+    else if (!unit.controls_enabled) state = "locked";
+
     $("mist-collapsed").hidden = state !== "collapsed";
-    $("mist-expanded").hidden = state !== "expanded";
-    $("mist-locked").hidden = state !== "locked";
-    $("mist-summary").textContent = summary();
-    $("locked-summary").textContent = `Running at ${unit.mist.frequency.toLowerCase()} · ${unit.mist.strength}`;
+    $("mist-expanded").hidden = true;
+    $("mist-locked").hidden = state === "collapsed";
+
+    if (state === "collapsed") {
+      const st = mistStatus(unit, data.asOf);
+      $("mist-summary").textContent = settings();
+      $("mist-status").textContent = st.text;
+      $("mist-status").dataset.tone = st.tone;
+      const pause = $("pause");
+      pause.hidden = unit.mist.frequency === "Off";
+      pause.textContent = st.paused ? "Resume" : `Pause ${PAUSE_MIN} min`;
+      pause.dataset.mode = st.paused ? "resume" : "pause";
+    } else {
+      const panel = {
+        locked: ["Mist controls are paused by staff", unit.mist.frequency === "Off" ? "Misting is off" : `Running at ${unit.mist.frequency.toLowerCase()} · ${unit.mist.strength}`],
+        stopped: ["Misting stopped by staff", "Mist will restart when staff turn it back on"],
+        out: ["Out of service", "This unit is not misting right now"],
+      }[state];
+      $("locked-title").textContent = panel[0];
+      $("locked-summary").textContent = panel[1];
+      $("mist-locked").dataset.state = state;
+    }
   }
 
+  let toastTimer;
+  function toast(text) {
+    const t = $("toast");
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (t.hidden = true), 4000);
+  }
+
+  function save(patch, entry) {
+    Object.assign(unit.mist, patch.mist);
+    recordChange(data, unit.id, patch, entry && { actor: "Visitor", source: VISITOR, change: entry });
+  }
+
+  // ---- adjust ----
+  let before;
   $("open-controls").addEventListener("click", () => {
     before = { ...unit.mist };
-    freq.value = Math.max(0, data.frequencySteps.indexOf(unit.mist.frequency));
-    strength.value = Math.max(0, data.strengthSteps.indexOf(unit.mist.strength));
-    syncSlider(freq, $("frequency-out"), data.frequencySteps);
-    syncSlider(strength, $("strength-out"), data.strengthSteps);
-    show("expanded");
-    freq.focus();
+    freq.set(unit.mist.frequency);
+    strength.set(unit.mist.strength);
+    $("mist-collapsed").hidden = true;
+    $("mist-expanded").hidden = false;
+    $("frequency").focus();
   });
 
-  freq.addEventListener("input", () => syncSlider(freq, $("frequency-out"), data.frequencySteps));
-  strength.addEventListener("input", () => syncSlider(strength, $("strength-out"), data.strengthSteps));
-
-  $("close-controls").addEventListener("click", () => {
-    const next = {
-      frequency: data.frequencySteps[freq.value],
-      strength: data.strengthSteps[strength.value],
-    };
+  $("apply").addEventListener("click", () => {
+    const next = { frequency: freq.get(), strength: strength.get() };
     if (next.frequency !== before.frequency) {
-      recordChange(data, unit.id, { mist: { frequency: next.frequency } }, {
-        actor: "Visitor",
-        change: `Frequency: ${before.frequency.toLowerCase()} → ${next.frequency.toLowerCase()}`,
-        source: "Public display · On the unit",
-      });
+      save({ mist: { frequency: next.frequency } },
+        `Frequency: ${before.frequency.toLowerCase()} → ${next.frequency.toLowerCase()}`);
     }
     if (next.strength !== before.strength) {
-      recordChange(data, unit.id, { mist: { strength: next.strength } }, {
-        actor: "Visitor",
-        change: `Strength: ${before.strength} → ${next.strength}`,
-        source: "Public display · On the unit",
-      });
+      save({ mist: { strength: next.strength } }, `Strength: ${before.strength} → ${next.strength}`);
     }
-    unit.mist = next;
-    show("collapsed");
+    const changed = next.frequency !== before.frequency || next.strength !== before.strength;
+
+    if (next.frequency === "Off") {
+      save({ mist: { paused_until: null } });
+      toast("Misting off");
+    } else {
+      // A short mist right away shows the new strength and starts the new schedule.
+      save({ mist: { paused_until: null, next_in: changed ? 0 : unit.mist.next_in } });
+      toast(`Mist set: ${next.frequency.toLowerCase()} · ${next.strength}`);
+      if (changed) {
+        setTimeout(() => {
+          save({ mist: { next_in: intervalMinutes(unit.mist.frequency) ?? 0 } });
+          render();
+        }, 5000);
+      }
+    }
+    render();
     $("open-controls").focus();
   });
 
-  show(unit.controls_enabled ? "collapsed" : "locked");
+  // ---- pause / resume ----
+  $("pause").addEventListener("click", () => {
+    if ($("pause").dataset.mode === "resume") {
+      save({ mist: { paused_until: null } }, "Misting resumed");
+      toast("Misting resumed");
+    } else {
+      const until = new Date(data.asOf.getTime() + PAUSE_MIN * 60000);
+      save({ mist: { paused_until: until.toISOString() } }, `Misting paused for ${PAUSE_MIN} min`);
+      toast(`Misting paused until ${clock12(until)}`);
+    }
+    render();
+  });
 
-  // If an admin locks/unlocks controls in another tab, follow along.
+  render();
+
+  // Follow admin changes made in another tab.
   window.addEventListener("storage", () => location.reload());
 } catch (err) {
   showLoadError(err);

@@ -19,9 +19,10 @@ async function getJSON(name) {
 
 function readState() {
   try {
-    return JSON.parse(localStorage.getItem(STATE_KEY)) || { units: {}, history: [] };
+    const s = JSON.parse(localStorage.getItem(STATE_KEY)) || {};
+    return { units: {}, history: [], issues: {}, ...s };
   } catch {
-    return { units: {}, history: [] };
+    return { units: {}, history: [], issues: {} };
   }
 }
 
@@ -65,10 +66,24 @@ export async function loadData() {
     asOf: new Date(unitsFile.as_of),
     frequencySteps: unitsFile.mist_frequency_steps,
     strengthSteps: unitsFile.mist_strength_steps,
+    contact: unitsFile.contact,
+    map: unitsFile.map,
     units,
-    errors: errors.entries.map((e) => ({ ...e, date: new Date(e.time) })),
+    errors: errors.entries.map((e) => {
+      const key = issueKey(e);
+      return { ...e, key, status: state.issues[key] || e.status, date: new Date(e.time) };
+    }),
     history: [...history.entries, ...state.history].map((e) => ({ ...e, date: new Date(e.time) })),
   };
+}
+
+export const issueKey = (e) => `${e.unit}|${e.time}|${e.title}`;
+
+/** Save an error-log status change (Open → In progress → Resolved). */
+export function setIssueStatus(key, status) {
+  const state = readState();
+  state.issues[key] = status;
+  writeState(state);
 }
 
 /** Save a change to a unit and record it in the modification history. */
@@ -80,9 +95,11 @@ export function recordChange(data, unitId, patch, entry) {
     ...patch,
     mist: { ...(cur.mist || {}), ...(patch.mist || {}) },
   };
-  // New entries are stamped a minute apart after the sample "now" so they sort on top.
-  const t = new Date(data.asOf.getTime() + (state.history.length + 1) * 60000);
-  state.history.push({ unit: unitId, time: toLocalISO(t), ...entry });
+  if (entry) {
+    // New entries are stamped a minute apart after the sample "now" so they sort on top.
+    const t = new Date(data.asOf.getTime() + (state.history.length + 1) * 60000);
+    state.history.push({ unit: unitId, time: toLocalISO(t), ...entry });
+  }
   writeState(state);
 }
 
@@ -100,15 +117,36 @@ export function byNewest(a, b) {
   return b.date - a.date;
 }
 
-/** Status chip shown on the all-units list. */
+/** Health chip shown on the all-units list and map. Public-control state is shown separately. */
 export function unitStatus(unit, errors) {
   if (!unit.online) return { label: "Offline", tone: "red", attention: false, offline: true };
-  if (!unit.controls_enabled) return { label: "Controls off", tone: "grey", attention: false };
   if (unit.water.percent !== null && unit.water.percent < 20) return { label: "Refill water", tone: "red", attention: true };
   if (unit.battery.percent !== null && unit.battery.percent < 30) return { label: "Low battery", tone: "amber", attention: true };
-  const open = errors.filter((e) => e.unit === unit.id && e.status === "Open").length;
-  if (open) return { label: `${open} warning${open > 1 ? "s" : ""}`, tone: "amber", attention: true };
+  if (unit.mist.stopped) return { label: "Misting stopped", tone: "grey", attention: false };
+  const open = errors.filter((e) => e.unit === unit.id && e.status !== "Resolved").length;
+  if (open) return { label: `${open} open issue${open > 1 ? "s" : ""}`, tone: "amber", attention: true };
   return { label: "OK", tone: "green", attention: false };
+}
+
+/** Values for the battery / water / network columns ("Last seen" when offline). */
+export function unitGlance(unit) {
+  if (!unit.online) {
+    return { battery: "—", water: "—", network: `Last seen ${unit.last_seen}`, stale: true };
+  }
+  return { battery: pct(unit.battery.percent), water: pct(unit.water.percent), network: "Online", stale: false };
+}
+
+/** Misting state as one line, e.g. "Next mist in 12 min", "Paused until 11:54 AM". */
+export function mistStatus(unit, asOf) {
+  if (!unit.online) return { text: "Out of service", tone: "red" };
+  if (unit.mist.stopped) return { text: "Misting stopped by staff", tone: "grey" };
+  if (unit.mist.frequency === "Off") return { text: "Misting off", tone: "grey" };
+  if (unit.mist.paused_until && new Date(unit.mist.paused_until) > asOf) {
+    return { text: `Paused until ${clock12(new Date(unit.mist.paused_until))}`, tone: "amber", paused: true };
+  }
+  if (unit.mist.frequency === "Always on") return { text: "Misting now", tone: "blue" };
+  const m = unit.mist.next_in ?? unit.system.next_mist_min;
+  return m === 0 ? { text: "Misting now", tone: "blue" } : { text: `Next mist in ${m} min`, tone: "green" };
 }
 
 export function batteryTone(pct) {
@@ -218,7 +256,38 @@ export function wireResetButton() {
 
 export function showLoadError(err) {
   const main = document.querySelector("main");
-  main.innerHTML = `<p class="empty">Could not load the sample data. ${esc(err.message)}.<br>
-    If you opened this file directly from disk, serve the site over HTTP instead (for example with GitHub Pages or <code>npx serve</code>).</p>`;
+  const fromDisk = location.protocol === "file:";
+  main.innerHTML = `<p class="empty">${fromDisk
+    ? "Open this page through a web server (GitHub Pages or <code>python -m http.server</code>), not from disk."
+    : `Something went wrong: ${esc(err.message)}`}</p>`;
   console.error(err);
+}
+
+// ---------- mist sliders (public screen and admin dialog) ----------
+
+/** Wire a stepped range input to its <output> and tick marks. Returns { set(label), get() }. */
+export function stepSlider(input, out, ticks, steps) {
+  input.min = 0;
+  input.max = steps.length - 1;
+  input.step = 1;
+  ticks.innerHTML = steps.map(() => "<span></span>").join("");
+  const sync = () => {
+    out.textContent = steps[input.value];
+    input.style.setProperty("--pct", `${(input.value / input.max) * 100}%`);
+    input.setAttribute("aria-valuetext", steps[input.value]);
+  };
+  input.addEventListener("input", sync);
+  return {
+    set(label) {
+      input.value = Math.max(0, steps.indexOf(label));
+      sync();
+    },
+    get: () => steps[input.value],
+  };
+}
+
+/** Minutes between mists for a frequency label, or null for Off / Always on. */
+export function intervalMinutes(label) {
+  const m = /Every (\d+) min/.exec(label);
+  return m ? Number(m[1]) : null;
 }

@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CS 6750 – Greenhouse Mister</title>
+  <title>CS 6750 – Leafway</title>
   <style>
     body { font-family: Georgia, serif; max-width: 760px; margin: 0 auto; padding: 1rem 1.25rem 3rem; line-height: 1.5; color: #222; }
     nav { font-family: sans-serif; margin-bottom: 1.5rem; }
     h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: 0.25rem; }
     .course { font-family: sans-serif; color: #555; margin-top: 0; }
-    h2 { font-family: sans-serif; font-size: 1.15rem; border-bottom: 1px solid #ccc; padding-bottom: 0.2rem; margin-top: 2rem; }
-    .views { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+    .views { list-style: none; padding: 0; display: grid; gap: 0.75rem; margin-top: 2rem; }
     .views a, .views .soon { display: block; padding: 0.8rem 1rem; border: 1px solid #2b5797; border-radius: 6px; text-decoration: none; color: #2b5797; font-family: sans-serif; }
     .views a:hover { background: #2b5797; color: #fff; }
     .views strong { display: block; font-size: 1.05rem; }
@@ -26,42 +25,30 @@
       <a href="CSE8803.html">CSE 8803</a> |
       <a href="CS6750.html">CS 6750</a>
     </nav>
-    <h1>Greenhouse Mister</h1>
+    <h1>Leafway</h1>
     <p class="course">CS 6750 Human-Computer Interaction · Georgia Institute of Technology</p>
   </header>
 
-  <section>
-    <h2>Prototype</h2>
-    <p>
-      Tablet screens for a solar-powered misting unit: a public display that visitors use to adjust the mist,
-      and an administrator view for staff who look after every unit. The data is sample data.
-    </p>
-    <ul class="views">
-      <li>
-        <a href="CS6750/admin/signin.html">
-          <strong>Administrator view</strong>
-          <span>Sign in → all units → unit dashboard → error log and modification history</span>
-        </a>
-      </li>
-      <li>
-        <a href="CS6750/public/index.html">
-          <strong>Public view</strong>
-          <span>Unit 01's display: check conditions and adjust the mist</span>
-        </a>
-      </li>
-      <li>
-        <span class="soon" aria-disabled="true">
-          <strong>Animated walkthroughs</strong>
-          <span>Coming soon</span>
-        </span>
-      </li>
-    </ul>
-    <p>
-      Both views share one demo state in your browser. Locking the controls in the administrator view locks
-      the public display, and visitor changes show up in the modification history.
-      Use “Reset demo” on any prototype page to start over.
-    </p>
-  </section>
+  <ul class="views">
+    <li>
+      <a href="CS6750/admin/signin.html">
+        <strong>Administrator view</strong>
+        <span>Staff app for every unit</span>
+      </a>
+    </li>
+    <li>
+      <a href="CS6750/public/index.html">
+        <strong>Public view</strong>
+        <span>Touchscreen on Unit 01</span>
+      </a>
+    </li>
+    <li>
+      <span class="soon" aria-disabled="true">
+        <strong>Animated walkthroughs</strong>
+        <span>Coming soon</span>
+      </span>
+    </li>
+  </ul>
 
 </body>
 </html>

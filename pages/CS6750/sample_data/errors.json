@@ -1,38 +1,232 @@
 {
   "entries": [
-    { "unit": "01", "time": "2026-11-11T09:42", "level": "Warning", "title": "Nozzle 3 pressure low (1.8 bar)", "detail": "Below 2.5 bar threshold for 3 cycles", "status": "Open" },
-    { "unit": "01", "time": "2026-11-11T06:00", "level": "Info", "title": "Daily self-test passed", "detail": "Pump, valves and sensors OK", "status": "Resolved" },
-    { "unit": "01", "time": "2026-11-10T22:15", "level": "Error", "title": "Wi‑Fi dropped for 6 min", "detail": "Reconnected automatically at 22:21", "status": "Resolved" },
-    { "unit": "01", "time": "2026-11-10T13:10", "level": "Warning", "title": "Battery fell below 30%", "detail": "Recovered after solar charging", "status": "Resolved" },
-    { "unit": "01", "time": "2026-11-09T07:00", "level": "Info", "title": "Firmware updated to 2.4.1", "detail": "Installed overnight, no downtime", "status": "Resolved" },
-    { "unit": "01", "time": "2026-11-09T03:48", "level": "Error", "title": "Pump did not start on schedule", "detail": "Retried after 30 s, ran normally", "status": "Resolved" },
-    { "unit": "01", "time": "2026-11-08T14:30", "level": "Warning", "title": "Water level below 25%", "detail": "Tank refilled by staff at 16:05", "status": "Resolved" },
-    { "unit": "01", "time": "2026-11-08T11:20", "level": "Warning", "title": "Temperature sensor reading unstable", "detail": "Readings jumped 12° in 1 min", "status": "Resolved" },
-    { "unit": "01", "time": "2026-11-08T08:00", "level": "Info", "title": "Mist schedule changed by admin", "detail": "Every 20 min → every 15 min", "status": "Resolved" },
-    { "unit": "01", "time": "2026-11-06T19:02", "level": "Error", "title": "Display touch input not responding", "detail": "Fixed after a restart", "status": "Resolved" },
-    { "unit": "01", "time": "2026-11-06T10:15", "level": "Warning", "title": "Nozzle 1 flow lower than usual", "detail": "Nozzle cleaned on Nov 7", "status": "Resolved" },
-    { "unit": "01", "time": "2026-10-04T15:40", "level": "Warning", "title": "Water level below 25%", "detail": "Tank refilled by staff at 17:10", "status": "Resolved" },
-    { "unit": "01", "time": "2026-10-02T07:00", "level": "Info", "title": "Firmware updated to 2.3.8", "detail": "Installed overnight, no downtime", "status": "Resolved" },
-
-    { "unit": "02", "time": "2026-11-11T06:00", "level": "Info", "title": "Daily self-test passed", "detail": "Pump, valves and sensors OK", "status": "Resolved" },
-    { "unit": "02", "time": "2026-11-09T07:00", "level": "Info", "title": "Firmware updated to 2.4.1", "detail": "Installed overnight, no downtime", "status": "Resolved" },
-    { "unit": "02", "time": "2026-11-07T16:45", "level": "Warning", "title": "Nozzle 2 flow lower than usual", "detail": "Nozzle cleaned on Nov 8", "status": "Resolved" },
-
-    { "unit": "03", "time": "2026-11-11T10:05", "level": "Warning", "title": "Battery below 30%", "detail": "Solar panel shaded; charging paused", "status": "Open" },
-    { "unit": "03", "time": "2026-11-11T06:00", "level": "Info", "title": "Daily self-test passed", "detail": "Pump, valves and sensors OK", "status": "Resolved" },
-    { "unit": "03", "time": "2026-11-10T18:30", "level": "Warning", "title": "Weak Wi‑Fi signal (−74 dBm)", "detail": "Sync delayed by up to 5 min", "status": "Resolved" },
-
-    { "unit": "04", "time": "2026-11-11T08:15", "level": "Error", "title": "Water level below 15%", "detail": "Misting will stop at 5%", "status": "Open" },
-    { "unit": "04", "time": "2026-11-10T12:00", "level": "Warning", "title": "Water level below 25%", "detail": "High visitor use at seating area", "status": "Resolved" },
-    { "unit": "04", "time": "2026-11-11T06:00", "level": "Info", "title": "Daily self-test passed", "detail": "Pump, valves and sensors OK", "status": "Resolved" },
-
-    { "unit": "05", "time": "2026-11-11T09:24", "level": "Error", "title": "Unit went offline", "detail": "No heartbeat for 2 h", "status": "Open" },
-    { "unit": "05", "time": "2026-11-11T06:00", "level": "Info", "title": "Daily self-test passed", "detail": "Pump, valves and sensors OK", "status": "Resolved" },
-
-    { "unit": "06", "time": "2026-11-11T06:00", "level": "Info", "title": "Daily self-test passed", "detail": "Pump, valves and sensors OK", "status": "Resolved" },
-    { "unit": "06", "time": "2026-11-09T07:00", "level": "Info", "title": "Firmware updated to 2.4.1", "detail": "Installed overnight, no downtime", "status": "Resolved" },
-
-    { "unit": "07", "time": "2026-11-11T06:00", "level": "Info", "title": "Daily self-test passed", "detail": "Pump, valves and sensors OK", "status": "Resolved" },
-    { "unit": "07", "time": "2026-11-10T14:10", "level": "Warning", "title": "High wind (24 mph)", "detail": "Public controls disabled by staff", "status": "Resolved" }
+    {
+      "unit": "01",
+      "time": "2026-11-11T09:42",
+      "level": "Warning",
+      "title": "Nozzle 3 pressure low (1.8 bar)",
+      "detail": "Below 2.5 bar threshold for 3 cycles",
+      "status": "Open",
+      "fix": "Clean or replace nozzle 3, then check the line filter."
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-11T06:00",
+      "level": "Info",
+      "title": "Daily self-test passed",
+      "detail": "Pump, valves and sensors OK",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-10T22:15",
+      "level": "Error",
+      "title": "Wi‑Fi dropped for 6 min",
+      "detail": "Reconnected automatically at 22:21",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-10T13:10",
+      "level": "Warning",
+      "title": "Battery fell below 30%",
+      "detail": "Recovered after solar charging",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-09T07:00",
+      "level": "Info",
+      "title": "Firmware updated to 2.4.1",
+      "detail": "Installed overnight, no downtime",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-09T03:48",
+      "level": "Error",
+      "title": "Pump did not start on schedule",
+      "detail": "Retried after 30 s, ran normally",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-08T14:30",
+      "level": "Warning",
+      "title": "Water level below 25%",
+      "detail": "Tank refilled by staff at 16:05",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-08T11:20",
+      "level": "Warning",
+      "title": "Temperature sensor reading unstable",
+      "detail": "Readings jumped 12° in 1 min",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-08T08:00",
+      "level": "Info",
+      "title": "Mist schedule changed by admin",
+      "detail": "Every 20 min → every 15 min",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-06T19:02",
+      "level": "Error",
+      "title": "Display touch input not responding",
+      "detail": "Fixed after a restart",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-11-06T10:15",
+      "level": "Warning",
+      "title": "Nozzle 1 flow lower than usual",
+      "detail": "Nozzle cleaned on Nov 7",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-10-04T15:40",
+      "level": "Warning",
+      "title": "Water level below 25%",
+      "detail": "Tank refilled by staff at 17:10",
+      "status": "Resolved"
+    },
+    {
+      "unit": "01",
+      "time": "2026-10-02T07:00",
+      "level": "Info",
+      "title": "Firmware updated to 2.3.8",
+      "detail": "Installed overnight, no downtime",
+      "status": "Resolved"
+    },
+    {
+      "unit": "02",
+      "time": "2026-11-11T06:00",
+      "level": "Info",
+      "title": "Daily self-test passed",
+      "detail": "Pump, valves and sensors OK",
+      "status": "Resolved"
+    },
+    {
+      "unit": "02",
+      "time": "2026-11-09T07:00",
+      "level": "Info",
+      "title": "Firmware updated to 2.4.1",
+      "detail": "Installed overnight, no downtime",
+      "status": "Resolved"
+    },
+    {
+      "unit": "02",
+      "time": "2026-11-07T16:45",
+      "level": "Warning",
+      "title": "Nozzle 2 flow lower than usual",
+      "detail": "Nozzle cleaned on Nov 8",
+      "status": "Resolved"
+    },
+    {
+      "unit": "03",
+      "time": "2026-11-11T10:05",
+      "level": "Warning",
+      "title": "Battery below 30%",
+      "detail": "Solar panel shaded; charging paused",
+      "status": "Open",
+      "fix": "Clear shade from the solar panel or swap in a charged battery."
+    },
+    {
+      "unit": "03",
+      "time": "2026-11-11T06:00",
+      "level": "Info",
+      "title": "Daily self-test passed",
+      "detail": "Pump, valves and sensors OK",
+      "status": "Resolved"
+    },
+    {
+      "unit": "03",
+      "time": "2026-11-10T18:30",
+      "level": "Warning",
+      "title": "Weak Wi‑Fi signal (−74 dBm)",
+      "detail": "Sync delayed by up to 5 min",
+      "status": "Resolved"
+    },
+    {
+      "unit": "04",
+      "time": "2026-11-11T08:15",
+      "level": "Error",
+      "title": "Water level below 15%",
+      "detail": "Misting will stop at 5%",
+      "status": "Open",
+      "fix": "Refill the tank. Misting stops at 5%."
+    },
+    {
+      "unit": "04",
+      "time": "2026-11-10T12:00",
+      "level": "Warning",
+      "title": "Water level below 25%",
+      "detail": "High visitor use at seating area",
+      "status": "Resolved"
+    },
+    {
+      "unit": "04",
+      "time": "2026-11-11T06:00",
+      "level": "Info",
+      "title": "Daily self-test passed",
+      "detail": "Pump, valves and sensors OK",
+      "status": "Resolved"
+    },
+    {
+      "unit": "05",
+      "time": "2026-11-11T09:24",
+      "level": "Error",
+      "title": "Unit went offline",
+      "detail": "No heartbeat for 2 h",
+      "status": "Open",
+      "fix": "Check power and Wi‑Fi at the unit, then restart it."
+    },
+    {
+      "unit": "05",
+      "time": "2026-11-11T06:00",
+      "level": "Info",
+      "title": "Daily self-test passed",
+      "detail": "Pump, valves and sensors OK",
+      "status": "Resolved"
+    },
+    {
+      "unit": "06",
+      "time": "2026-11-11T06:00",
+      "level": "Info",
+      "title": "Daily self-test passed",
+      "detail": "Pump, valves and sensors OK",
+      "status": "Resolved"
+    },
+    {
+      "unit": "06",
+      "time": "2026-11-09T07:00",
+      "level": "Info",
+      "title": "Firmware updated to 2.4.1",
+      "detail": "Installed overnight, no downtime",
+      "status": "Resolved"
+    },
+    {
+      "unit": "07",
+      "time": "2026-11-11T06:00",
+      "level": "Info",
+      "title": "Daily self-test passed",
+      "detail": "Pump, valves and sensors OK",
+      "status": "Resolved"
+    },
+    {
+      "unit": "07",
+      "time": "2026-11-10T14:10",
+      "level": "Warning",
+      "title": "High wind (24 mph)",
+      "detail": "Public controls disabled by staff",
+      "status": "Resolved"
+    }
   ]
 }

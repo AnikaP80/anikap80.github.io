@@ -1,6 +1,6 @@
 // Admin — unit dashboard. Figma frame "Admin — dashboard".
 import {
-  loadData, recordChange, adminName, param, findUnit, byNewest, pct, esc, chip, shortStamp, wireResetButton, showLoadError,
+  loadData, recordChange, adminName, mistStatus, stepSlider, intervalMinutes, param, findUnit, byNewest, pct, esc, chip, shortStamp, wireResetButton, showLoadError,
 } from "./common.js";
 
 wireResetButton();
@@ -53,25 +53,50 @@ try {
     : w.percent < 30 ? chip("Low", "amber")
     : chip("OK", "green");
 
-  // Public mist controls (enable / disable is saved to the demo state)
-  function renderControls() {
-    const on = unit.controls_enabled;
-    $("controls-state").textContent = on ? "Users can adjust sliders" : "Sliders locked for visitors";
-    $("controls-chip").innerHTML = on ? chip("Enabled", "green") : chip("Disabled", "grey");
-    $("controls-current").textContent = `Current: ${unit.mist.frequency.toLowerCase()} · ${unit.mist.strength} strength`;
-    $("controls-toggle-label").textContent = on ? "Disable user controls" : "Enable user controls";
-    $("controls-toggle").className = `btn-solid ${on ? "danger" : "primary"}`;
-  }
-  $("controls-toggle").addEventListener("click", () => {
-    unit.controls_enabled = !unit.controls_enabled;
-    recordChange(data, unit.id, { controls_enabled: unit.controls_enabled }, {
-      actor: "Admin",
-      change: unit.controls_enabled ? "User controls re-enabled" : "User controls disabled",
-      source: `${adminName()} · Admin dashboard`,
-    });
+  const admin = (change) => ({ actor: "Admin", change, source: `${adminName()} · Admin dashboard` });
+  const save = (patch, change) => {
+    recordChange(data, unit.id, patch, admin(change));
     location.reload(); // re-read state so the history preview shows the new entry
+  };
+
+  // Misting: settings, status, adjust, stop / start
+  const st = mistStatus(unit, data.asOf);
+  $("mist-settings").textContent =
+    unit.mist.frequency === "Off" ? "Off" : `${unit.mist.frequency} · ${unit.mist.strength}`;
+  $("mist-chip").innerHTML = chip(st.text, st.tone);
+  $("mist-stop").textContent = unit.mist.stopped ? "Start misting" : "Stop misting";
+  $("mist-stop").className = unit.mist.stopped ? "btn-solid sm primary" : "btn-outline sm danger";
+  $("mist-stop").addEventListener("click", () =>
+    save({ mist: { stopped: !unit.mist.stopped } }, unit.mist.stopped ? "Misting started" : "Misting stopped"));
+
+  const freq = stepSlider($("frequency"), $("frequency-out"), $("frequency-ticks"), data.frequencySteps);
+  const strength = stepSlider($("strength"), $("strength-out"), $("strength-ticks"), data.strengthSteps);
+  const dlg = $("mist-dialog");
+  $("mist-adjust").addEventListener("click", () => {
+    freq.set(unit.mist.frequency);
+    strength.set(unit.mist.strength);
+    dlg.showModal();
   });
-  renderControls();
+  dlg.addEventListener("close", () => {
+    if (dlg.returnValue !== "ok") return;
+    const f = freq.get();
+    const s = strength.get();
+    const changes = [];
+    if (f !== unit.mist.frequency) changes.push(`Frequency: ${unit.mist.frequency.toLowerCase()} → ${f.toLowerCase()}`);
+    if (s !== unit.mist.strength) changes.push(`Strength: ${unit.mist.strength} → ${s}`);
+    if (!changes.length) return;
+    recordChange(data, unit.id, { mist: { frequency: f, strength: s, next_in: intervalMinutes(f) ?? 0 } }, admin(changes[0]));
+    if (changes[1]) recordChange(data, unit.id, {}, admin(changes[1]));
+    location.reload();
+  });
+
+  // Public controls (one row: label, badge, button)
+  const on = unit.controls_enabled;
+  $("controls-chip").innerHTML = on ? chip("Enabled", "green") : chip("Disabled", "red");
+  $("controls-toggle-label").textContent = on ? "Disable public controls" : "Enable public controls";
+  $("controls-toggle").className = `btn-solid sm ${on ? "danger" : "primary"}`;
+  $("controls-toggle").addEventListener("click", () =>
+    save({ controls_enabled: !on }, on ? "Public controls disabled" : "Public controls enabled"));
 
   // Water use chart
   const days = unit.water_use_7d;
@@ -109,7 +134,6 @@ try {
   // System
   const s = unit.system;
   $("sys-pump").textContent = s.pump;
-  $("sys-next").textContent = s.next_mist;
   $("sys-service").textContent = s.service;
   $("sys-firmware").textContent = s.firmware;
   $("sys-uptime").textContent = s.uptime;

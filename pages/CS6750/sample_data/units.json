@@ -1,168 +1,556 @@
 {
   "as_of": "2026-11-11T11:24:00",
-  "mist_frequency_steps": ["Continuous", "Every 5 min", "Every 10 min", "Every 15 min", "Every 20 min", "Every 30 min", "Every 45 min", "Every 60 min", "Every 90 min", "Every 2 h", "Every 3 h", "Every 4 h", "Every 6 h", "Every 8 h", "Disabled"],
-  "mist_strength_steps": ["Light", "Medium", "Strong"],
+  "mist_frequency_steps": [
+    "Off",
+    "Every 60 min",
+    "Every 30 min",
+    "Every 20 min",
+    "Every 15 min",
+    "Every 10 min",
+    "Every 5 min",
+    "Always on"
+  ],
+  "mist_strength_steps": [
+    "Light",
+    "Medium",
+    "Strong"
+  ],
   "units": [
     {
       "id": "01",
-      "site": "Greenhouse A",
-      "location": "North wall",
+      "site": "Tech Green",
+      "location": "North walkway, bench 3",
       "online": true,
       "offline_for": null,
-      "battery": { "percent": 82, "charging": true, "source": "Solar", "reserve": "~3 days in reserve" },
-      "water": { "percent": 70, "refill_in": "~4 days to refill" },
-      "network": { "type": "Wi‑Fi", "signal_dbm": -58, "quality": "Strong", "synced": "11:24 AM" },
+      "battery": {
+        "percent": 82,
+        "charging": true,
+        "source": "Solar",
+        "reserve": "~3 days in reserve"
+      },
+      "water": {
+        "percent": 70,
+        "refill_in": "~4 days to refill"
+      },
+      "network": {
+        "type": "Wi‑Fi",
+        "signal_dbm": -58,
+        "quality": "Strong",
+        "synced": "11:24 AM"
+      },
       "controls_enabled": true,
-      "mist": { "frequency": "Every 15 min", "strength": "Medium" },
-      "weather": { "temp_f": 72, "condition": "Partly cloudy", "humidity": 64, "wind_mph": 6 },
+      "mist": {
+        "frequency": "Every 15 min",
+        "strength": "Medium",
+        "stopped": false
+      },
+      "weather": {
+        "temp_f": 72,
+        "condition": "Partly cloudy",
+        "humidity": 64,
+        "wind_mph": 6
+      },
       "water_use_7d": [
-        { "day": "Thu", "liters": 5.2 },
-        { "day": "Fri", "liters": 6.1 },
-        { "day": "Sat", "liters": 7.4 },
-        { "day": "Sun", "liters": 6.8 },
-        { "day": "Mon", "liters": 5.0 },
-        { "day": "Tue", "liters": 5.5 },
-        { "day": "Today", "liters": 5.6 }
+        {
+          "day": "Thu",
+          "liters": 5.2
+        },
+        {
+          "day": "Fri",
+          "liters": 6.1
+        },
+        {
+          "day": "Sat",
+          "liters": 7.4
+        },
+        {
+          "day": "Sun",
+          "liters": 6.8
+        },
+        {
+          "day": "Mon",
+          "liters": 5.0
+        },
+        {
+          "day": "Tue",
+          "liters": 5.5
+        },
+        {
+          "day": "Today",
+          "liters": 5.6
+        }
       ],
-      "system": { "pump": "Running", "next_mist": "in 12 min", "service": "due in 9 days", "firmware": "2.4.1 · up to date", "uptime": "6 d 3 h" }
+      "system": {
+        "pump": "Running",
+        "service": "due in 9 days",
+        "firmware": "2.4.1 · up to date",
+        "uptime": "6 d 3 h",
+        "next_mist_min": 12
+      },
+      "lat": 33.77485,
+      "lng": -84.39745,
+      "last_seen": null
     },
     {
       "id": "02",
-      "site": "Greenhouse A",
-      "location": "South wall",
+      "site": "Tech Green",
+      "location": "South lawn, bench 1",
       "online": true,
       "offline_for": null,
-      "battery": { "percent": 64, "charging": true, "source": "Solar", "reserve": "~2 days in reserve" },
-      "water": { "percent": 45, "refill_in": "~3 days to refill" },
-      "network": { "type": "Wi‑Fi", "signal_dbm": -62, "quality": "Strong", "synced": "11:23 AM" },
+      "battery": {
+        "percent": 64,
+        "charging": true,
+        "source": "Solar",
+        "reserve": "~2 days in reserve"
+      },
+      "water": {
+        "percent": 45,
+        "refill_in": "~3 days to refill"
+      },
+      "network": {
+        "type": "Wi‑Fi",
+        "signal_dbm": -62,
+        "quality": "Strong",
+        "synced": "11:23 AM"
+      },
       "controls_enabled": true,
-      "mist": { "frequency": "Every 20 min", "strength": "Medium" },
-      "weather": { "temp_f": 74, "condition": "Partly cloudy", "humidity": 61, "wind_mph": 6 },
+      "mist": {
+        "frequency": "Every 20 min",
+        "strength": "Medium",
+        "stopped": false
+      },
+      "weather": {
+        "temp_f": 74,
+        "condition": "Partly cloudy",
+        "humidity": 61,
+        "wind_mph": 6
+      },
       "water_use_7d": [
-        { "day": "Thu", "liters": 4.8 },
-        { "day": "Fri", "liters": 5.1 },
-        { "day": "Sat", "liters": 6.0 },
-        { "day": "Sun", "liters": 5.9 },
-        { "day": "Mon", "liters": 4.4 },
-        { "day": "Tue", "liters": 4.9 },
-        { "day": "Today", "liters": 5.1 }
+        {
+          "day": "Thu",
+          "liters": 4.8
+        },
+        {
+          "day": "Fri",
+          "liters": 5.1
+        },
+        {
+          "day": "Sat",
+          "liters": 6.0
+        },
+        {
+          "day": "Sun",
+          "liters": 5.9
+        },
+        {
+          "day": "Mon",
+          "liters": 4.4
+        },
+        {
+          "day": "Tue",
+          "liters": 4.9
+        },
+        {
+          "day": "Today",
+          "liters": 5.1
+        }
       ],
-      "system": { "pump": "Idle", "next_mist": "in 4 min", "service": "due in 21 days", "firmware": "2.4.1 · up to date", "uptime": "12 d 7 h" }
+      "system": {
+        "pump": "Idle",
+        "service": "due in 21 days",
+        "firmware": "2.4.1 · up to date",
+        "uptime": "12 d 7 h",
+        "next_mist_min": 4
+      },
+      "lat": 33.77395,
+      "lng": -84.3976,
+      "last_seen": null
     },
     {
       "id": "03",
-      "site": "Greenhouse B",
-      "location": "Entrance",
+      "site": "Clough Commons",
+      "location": "East entrance",
       "online": true,
       "offline_for": null,
-      "battery": { "percent": 23, "charging": false, "source": "Battery", "reserve": "~8 h in reserve" },
-      "water": { "percent": 58, "refill_in": "~3 days to refill" },
-      "network": { "type": "Wi‑Fi", "signal_dbm": -71, "quality": "Fair", "synced": "11:20 AM" },
+      "battery": {
+        "percent": 23,
+        "charging": false,
+        "source": "Battery",
+        "reserve": "~8 h in reserve"
+      },
+      "water": {
+        "percent": 58,
+        "refill_in": "~3 days to refill"
+      },
+      "network": {
+        "type": "Wi‑Fi",
+        "signal_dbm": -71,
+        "quality": "Fair",
+        "synced": "11:20 AM"
+      },
       "controls_enabled": true,
-      "mist": { "frequency": "Every 30 min", "strength": "Light" },
-      "weather": { "temp_f": 71, "condition": "Cloudy", "humidity": 70, "wind_mph": 4 },
+      "mist": {
+        "frequency": "Every 30 min",
+        "strength": "Light",
+        "stopped": false
+      },
+      "weather": {
+        "temp_f": 71,
+        "condition": "Cloudy",
+        "humidity": 70,
+        "wind_mph": 4
+      },
       "water_use_7d": [
-        { "day": "Thu", "liters": 3.9 },
-        { "day": "Fri", "liters": 4.2 },
-        { "day": "Sat", "liters": 5.5 },
-        { "day": "Sun", "liters": 5.0 },
-        { "day": "Mon", "liters": 3.6 },
-        { "day": "Tue", "liters": 3.8 },
-        { "day": "Today", "liters": 3.4 }
+        {
+          "day": "Thu",
+          "liters": 3.9
+        },
+        {
+          "day": "Fri",
+          "liters": 4.2
+        },
+        {
+          "day": "Sat",
+          "liters": 5.5
+        },
+        {
+          "day": "Sun",
+          "liters": 5.0
+        },
+        {
+          "day": "Mon",
+          "liters": 3.6
+        },
+        {
+          "day": "Tue",
+          "liters": 3.8
+        },
+        {
+          "day": "Today",
+          "liters": 3.4
+        }
       ],
-      "system": { "pump": "Idle", "next_mist": "in 22 min", "service": "due in 3 days", "firmware": "2.4.1 · up to date", "uptime": "2 d 19 h" }
+      "system": {
+        "pump": "Idle",
+        "service": "due in 3 days",
+        "firmware": "2.4.1 · up to date",
+        "uptime": "2 d 19 h",
+        "next_mist_min": 22
+      },
+      "lat": 33.7747,
+      "lng": -84.39605,
+      "last_seen": null
     },
     {
       "id": "04",
-      "site": "Greenhouse B",
-      "location": "Seating",
+      "site": "Student Center",
+      "location": "Patio seating",
       "online": true,
       "offline_for": null,
-      "battery": { "percent": 91, "charging": true, "source": "Solar", "reserve": "~4 days in reserve" },
-      "water": { "percent": 12, "refill_in": "Refill today" },
-      "network": { "type": "Wi‑Fi", "signal_dbm": -55, "quality": "Strong", "synced": "11:24 AM" },
+      "battery": {
+        "percent": 91,
+        "charging": true,
+        "source": "Solar",
+        "reserve": "~4 days in reserve"
+      },
+      "water": {
+        "percent": 12,
+        "refill_in": "Refill today"
+      },
+      "network": {
+        "type": "Wi‑Fi",
+        "signal_dbm": -55,
+        "quality": "Strong",
+        "synced": "11:24 AM"
+      },
       "controls_enabled": true,
-      "mist": { "frequency": "Every 10 min", "strength": "Strong" },
-      "weather": { "temp_f": 71, "condition": "Cloudy", "humidity": 70, "wind_mph": 4 },
+      "mist": {
+        "frequency": "Every 10 min",
+        "strength": "Strong",
+        "stopped": false
+      },
+      "weather": {
+        "temp_f": 71,
+        "condition": "Cloudy",
+        "humidity": 70,
+        "wind_mph": 4
+      },
       "water_use_7d": [
-        { "day": "Thu", "liters": 7.9 },
-        { "day": "Fri", "liters": 8.4 },
-        { "day": "Sat", "liters": 9.8 },
-        { "day": "Sun", "liters": 9.1 },
-        { "day": "Mon", "liters": 7.2 },
-        { "day": "Tue", "liters": 7.7 },
-        { "day": "Today", "liters": 6.9 }
+        {
+          "day": "Thu",
+          "liters": 7.9
+        },
+        {
+          "day": "Fri",
+          "liters": 8.4
+        },
+        {
+          "day": "Sat",
+          "liters": 9.8
+        },
+        {
+          "day": "Sun",
+          "liters": 9.1
+        },
+        {
+          "day": "Mon",
+          "liters": 7.2
+        },
+        {
+          "day": "Tue",
+          "liters": 7.7
+        },
+        {
+          "day": "Today",
+          "liters": 6.9
+        }
       ],
-      "system": { "pump": "Running", "next_mist": "in 2 min", "service": "due in 14 days", "firmware": "2.4.1 · up to date", "uptime": "9 d 1 h" }
+      "system": {
+        "pump": "Running",
+        "service": "due in 14 days",
+        "firmware": "2.4.1 · up to date",
+        "uptime": "9 d 1 h",
+        "next_mist_min": 2
+      },
+      "lat": 33.77405,
+      "lng": -84.3988,
+      "last_seen": null
     },
     {
       "id": "05",
-      "site": "Courtyard",
-      "location": "Fountain",
+      "site": "Kendeda Building",
+      "location": "Courtyard",
       "online": false,
       "offline_for": "2 h",
-      "battery": { "percent": null, "charging": false, "source": "Unknown", "reserve": "Last seen 9:24 AM" },
-      "water": { "percent": null, "refill_in": "Last seen 9:24 AM" },
-      "network": { "type": "Wi‑Fi", "signal_dbm": null, "quality": "Offline", "synced": "9:24 AM" },
+      "battery": {
+        "percent": null,
+        "charging": false,
+        "source": "Unknown",
+        "reserve": "Last seen 9:24 AM"
+      },
+      "water": {
+        "percent": null,
+        "refill_in": "Last seen 9:24 AM"
+      },
+      "network": {
+        "type": "Wi‑Fi",
+        "signal_dbm": null,
+        "quality": "Offline",
+        "synced": "9:24 AM"
+      },
       "controls_enabled": true,
-      "mist": { "frequency": "Every 15 min", "strength": "Medium" },
-      "weather": { "temp_f": 73, "condition": "Sunny", "humidity": 55, "wind_mph": 8 },
+      "mist": {
+        "frequency": "Every 15 min",
+        "strength": "Medium",
+        "stopped": false
+      },
+      "weather": {
+        "temp_f": 73,
+        "condition": "Sunny",
+        "humidity": 55,
+        "wind_mph": 8
+      },
       "water_use_7d": [
-        { "day": "Thu", "liters": 4.5 },
-        { "day": "Fri", "liters": 4.9 },
-        { "day": "Sat", "liters": 5.6 },
-        { "day": "Sun", "liters": 5.3 },
-        { "day": "Mon", "liters": 4.1 },
-        { "day": "Tue", "liters": 4.4 },
-        { "day": "Today", "liters": 1.2 }
+        {
+          "day": "Thu",
+          "liters": 4.5
+        },
+        {
+          "day": "Fri",
+          "liters": 4.9
+        },
+        {
+          "day": "Sat",
+          "liters": 5.6
+        },
+        {
+          "day": "Sun",
+          "liters": 5.3
+        },
+        {
+          "day": "Mon",
+          "liters": 4.1
+        },
+        {
+          "day": "Tue",
+          "liters": 4.4
+        },
+        {
+          "day": "Today",
+          "liters": 1.2
+        }
       ],
-      "system": { "pump": "Unknown", "next_mist": "—", "service": "due in 11 days", "firmware": "2.4.1", "uptime": "—" }
+      "system": {
+        "pump": "Unknown",
+        "service": "due in 11 days",
+        "firmware": "2.4.1",
+        "uptime": "—",
+        "next_mist_min": null
+      },
+      "lat": 33.7783,
+      "lng": -84.39955,
+      "last_seen": "9:24 AM"
     },
     {
       "id": "06",
-      "site": "Courtyard",
+      "site": "Skiles Walkway",
       "location": "Bench row",
       "online": true,
       "offline_for": null,
-      "battery": { "percent": 77, "charging": true, "source": "Solar", "reserve": "~3 days in reserve" },
-      "water": { "percent": 81, "refill_in": "~5 days to refill" },
-      "network": { "type": "Wi‑Fi", "signal_dbm": -60, "quality": "Strong", "synced": "11:22 AM" },
+      "battery": {
+        "percent": 77,
+        "charging": true,
+        "source": "Solar",
+        "reserve": "~3 days in reserve"
+      },
+      "water": {
+        "percent": 81,
+        "refill_in": "~5 days to refill"
+      },
+      "network": {
+        "type": "Wi‑Fi",
+        "signal_dbm": -60,
+        "quality": "Strong",
+        "synced": "11:22 AM"
+      },
       "controls_enabled": true,
-      "mist": { "frequency": "Every 15 min", "strength": "Medium" },
-      "weather": { "temp_f": 73, "condition": "Sunny", "humidity": 55, "wind_mph": 8 },
+      "mist": {
+        "frequency": "Every 15 min",
+        "strength": "Medium",
+        "stopped": false
+      },
+      "weather": {
+        "temp_f": 73,
+        "condition": "Sunny",
+        "humidity": 55,
+        "wind_mph": 8
+      },
       "water_use_7d": [
-        { "day": "Thu", "liters": 5.0 },
-        { "day": "Fri", "liters": 5.4 },
-        { "day": "Sat", "liters": 6.6 },
-        { "day": "Sun", "liters": 6.2 },
-        { "day": "Mon", "liters": 4.7 },
-        { "day": "Tue", "liters": 5.0 },
-        { "day": "Today", "liters": 5.4 }
+        {
+          "day": "Thu",
+          "liters": 5.0
+        },
+        {
+          "day": "Fri",
+          "liters": 5.4
+        },
+        {
+          "day": "Sat",
+          "liters": 6.6
+        },
+        {
+          "day": "Sun",
+          "liters": 6.2
+        },
+        {
+          "day": "Mon",
+          "liters": 4.7
+        },
+        {
+          "day": "Tue",
+          "liters": 5.0
+        },
+        {
+          "day": "Today",
+          "liters": 5.4
+        }
       ],
-      "system": { "pump": "Idle", "next_mist": "in 9 min", "service": "due in 18 days", "firmware": "2.4.1 · up to date", "uptime": "15 d 4 h" }
+      "system": {
+        "pump": "Idle",
+        "service": "due in 18 days",
+        "firmware": "2.4.1 · up to date",
+        "uptime": "15 d 4 h",
+        "next_mist_min": 9
+      },
+      "lat": 33.7736,
+      "lng": -84.39565,
+      "last_seen": null
     },
     {
       "id": "07",
-      "site": "Rooftop",
-      "location": "Herb garden",
+      "site": "Tech Tower",
+      "location": "Front lawn",
       "online": true,
       "offline_for": null,
-      "battery": { "percent": 88, "charging": true, "source": "Solar", "reserve": "~4 days in reserve" },
-      "water": { "percent": 63, "refill_in": "~4 days to refill" },
-      "network": { "type": "Wi‑Fi", "signal_dbm": -66, "quality": "Good", "synced": "11:24 AM" },
+      "battery": {
+        "percent": 88,
+        "charging": true,
+        "source": "Solar",
+        "reserve": "~4 days in reserve"
+      },
+      "water": {
+        "percent": 63,
+        "refill_in": "~4 days to refill"
+      },
+      "network": {
+        "type": "Wi‑Fi",
+        "signal_dbm": -66,
+        "quality": "Good",
+        "synced": "11:24 AM"
+      },
       "controls_enabled": false,
-      "mist": { "frequency": "Every 20 min", "strength": "Light" },
-      "weather": { "temp_f": 75, "condition": "Sunny", "humidity": 52, "wind_mph": 11 },
+      "mist": {
+        "frequency": "Every 20 min",
+        "strength": "Light",
+        "stopped": false
+      },
+      "weather": {
+        "temp_f": 75,
+        "condition": "Sunny",
+        "humidity": 52,
+        "wind_mph": 11
+      },
       "water_use_7d": [
-        { "day": "Thu", "liters": 6.0 },
-        { "day": "Fri", "liters": 6.3 },
-        { "day": "Sat", "liters": 7.1 },
-        { "day": "Sun", "liters": 6.9 },
-        { "day": "Mon", "liters": 5.8 },
-        { "day": "Tue", "liters": 6.1 },
-        { "day": "Today", "liters": 6.6 }
+        {
+          "day": "Thu",
+          "liters": 6.0
+        },
+        {
+          "day": "Fri",
+          "liters": 6.3
+        },
+        {
+          "day": "Sat",
+          "liters": 7.1
+        },
+        {
+          "day": "Sun",
+          "liters": 6.9
+        },
+        {
+          "day": "Mon",
+          "liters": 5.8
+        },
+        {
+          "day": "Tue",
+          "liters": 6.1
+        },
+        {
+          "day": "Today",
+          "liters": 6.6
+        }
       ],
-      "system": { "pump": "Idle", "next_mist": "in 15 min", "service": "due in 25 days", "firmware": "2.4.1 · up to date", "uptime": "21 d 6 h" }
+      "system": {
+        "pump": "Idle",
+        "service": "due in 25 days",
+        "firmware": "2.4.1 · up to date",
+        "uptime": "21 d 6 h",
+        "next_mist_min": 15
+      },
+      "lat": 33.77245,
+      "lng": -84.39465,
+      "last_seen": null
     }
-  ]
+  ],
+  "contact": {
+    "label": "Facilities",
+    "phone": "(XXX) XXX-XXXX"
+  },
+  "map": {
+    "center": [
+      33.7758,
+      -84.3975
+    ],
+    "zoom": 16
+  }
 }

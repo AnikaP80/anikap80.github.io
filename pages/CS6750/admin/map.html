@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map – Admin – CS 6750</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body>
+  <nav class="proto-bar" aria-label="Prototype">
+    <span>CS 6750 · Administrator view</span>
+    <span class="proto-actions">
+      <button type="button" id="reset-demo">Reset demo</button>
+      <a href="../../CS6750.html">Back to overview</a>
+    </span>
+  </nav>
+
+  <main class="screen">
+    <header class="page-head">
+      <div class="page-title">
+        <h1>Map</h1>
+        <p class="sub" id="updated"></p>
+      </div>
+      <div class="head-actions">
+        <a class="btn-outline" href="index.html">
+          <img class="icon" src="../assets/icons/list.svg" width="20" height="20" alt="" />List
+        </a>
+        <a class="btn-outline" href="signin.html">Sign out</a>
+      </div>
+    </header>
+
+    <div class="legend" aria-label="Legend">
+      <span><i class="dot green"></i>OK</span>
+      <span><i class="dot amber"></i>Needs attention</span>
+      <span><i class="dot red"></i>Offline or refill</span>
+      <span><i class="dot locked"></i>Public controls locked</span>
+    </div>
+
+    <section class="card map-card" aria-label="Units on the Georgia Tech campus">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <script src="../assets/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="../assets/js/admin-map.js"></script>
+</body>
+</html>

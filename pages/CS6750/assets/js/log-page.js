@@ -79,6 +79,7 @@ export function renderLogPage(data, cfg) {
                 <div class="body">
                   <p class="title">${esc(cfg.entryTitle(e))}</p>
                   <p class="detail">${esc(cfg.entryDetail(e))}</p>
+                  ${cfg.entryExtra ? cfg.entryExtra(e) : ""}
                 </div>
                 ${cfg.trailing ? cfg.trailing(e) : ""}
               </div>`;
@@ -92,4 +93,5 @@ export function renderLogPage(data, cfg) {
   }
 
   render();
+  return { rerender: render };
 }

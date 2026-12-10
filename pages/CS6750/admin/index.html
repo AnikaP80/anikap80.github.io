@@ -24,7 +24,12 @@
         <h1>All units</h1>
         <p class="sub" id="updated"></p>
       </div>
-      <a class="btn-outline" href="signin.html">Sign out</a>
+      <div class="head-actions">
+        <a class="btn-outline" href="map.html">
+          <img class="icon" src="../assets/icons/map.svg" width="20" height="20" alt="" />Map
+        </a>
+        <a class="btn-outline" href="signin.html">Sign out</a>
+      </div>
     </header>
 
     <section class="summary" aria-label="Summary">
@@ -43,11 +48,36 @@
         <button type="button" class="pill-filter" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="pill-filter" data-filter="attention" aria-pressed="false">Needs attention</button>
         <button type="button" class="pill-filter" data-filter="offline" aria-pressed="false">Offline</button>
+        <button type="button" class="pill-filter" data-filter="locked" aria-pressed="false">Locked</button>
       </div>
     </div>
 
-    <section class="card unit-list" id="unit-list" aria-label="Units"></section>
+    <section class="card unit-list" aria-label="Units">
+      <div class="list-head">
+        <label class="check"><input type="checkbox" id="select-all" /><span id="select-label">Select all</span></label>
+        <div class="bulk" id="bulk" hidden>
+          <button type="button" class="btn-outline sm danger" data-bulk="lock">
+            <img class="icon" src="../assets/icons/lock-small.svg" width="18" height="18" alt="" />Lock public controls
+          </button>
+          <button type="button" class="btn-outline sm" data-bulk="unlock">
+            <img class="icon" src="../assets/icons/person.svg" width="18" height="18" alt="" />Unlock
+          </button>
+        </div>
+      </div>
+      <div id="unit-list"></div>
+    </section>
   </main>
+
+  <dialog class="confirm" id="confirm">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-body"></p>
+      <div class="confirm-actions">
+        <button value="cancel" class="btn-outline sm">Cancel</button>
+        <button value="ok" class="btn-solid sm" id="confirm-ok"></button>
+      </div>
+    </form>
+  </dialog>
 
   <script type="module" src="../assets/js/admin-units.js"></script>
 </body>

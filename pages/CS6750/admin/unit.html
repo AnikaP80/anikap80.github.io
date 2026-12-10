@@ -51,14 +51,23 @@
       </div>
     </section>
 
-    <section class="card controls" aria-label="Public mist controls">
+    <section class="card action-row" aria-label="Misting">
       <div class="text">
-        <p class="eyebrow">Public mist controls</p>
-        <div class="state"><strong id="controls-state"></strong><span id="controls-chip"></span></div>
-        <p class="current" id="controls-current"></p>
+        <p class="eyebrow">Misting</p>
+        <div class="state"><strong id="mist-settings"></strong><span id="mist-chip"></span></div>
       </div>
-      <button type="button" class="btn-solid" id="controls-toggle">
-        <img class="icon" src="../assets/icons/lock-white.svg" width="24" height="24" alt="" />
+      <div class="actions">
+        <button type="button" class="btn-outline sm" id="mist-adjust">
+          <img class="icon" src="../assets/icons/adjust-dark.svg" width="20" height="20" alt="" />Adjust
+        </button>
+        <button type="button" class="btn-outline sm danger" id="mist-stop"></button>
+      </div>
+    </section>
+
+    <section class="card action-row" aria-label="Public controls">
+      <div class="state"><strong>Public controls</strong><span id="controls-chip"></span></div>
+      <button type="button" class="btn-solid sm" id="controls-toggle">
+        <img class="icon" src="../assets/icons/lock-white.svg" width="20" height="20" alt="" />
         <span id="controls-toggle-label"></span>
       </button>
     </section>
@@ -90,12 +99,39 @@
 
     <section class="card system" aria-label="System">
       <div><p class="eyebrow">Pump</p><p class="v" id="sys-pump"></p></div>
-      <div><p class="eyebrow">Next mist</p><p class="v" id="sys-next"></p></div>
       <div><p class="eyebrow">Service</p><p class="v" id="sys-service"></p></div>
       <div><p class="eyebrow">Firmware</p><p class="v" id="sys-firmware"></p></div>
       <div><p class="eyebrow">Uptime</p><p class="v" id="sys-uptime"></p></div>
     </section>
   </main>
+
+  <dialog class="confirm mist-dialog" id="mist-dialog">
+    <form method="dialog">
+      <h2>Adjust misting</h2>
+      <div class="slider-group">
+        <div class="label-row">
+          <label for="frequency">Frequency</label>
+          <output for="frequency" id="frequency-out"></output>
+        </div>
+        <input type="range" class="range" id="frequency" />
+        <div class="ticks" id="frequency-ticks" aria-hidden="true"></div>
+        <div class="scale"><span>Off</span><span>Always on</span></div>
+      </div>
+      <div class="slider-group">
+        <div class="label-row">
+          <label for="strength">Strength</label>
+          <output for="strength" id="strength-out"></output>
+        </div>
+        <input type="range" class="range" id="strength" />
+        <div class="ticks" id="strength-ticks" aria-hidden="true"></div>
+        <div class="scale"><span>Light</span><span>Strong</span></div>
+      </div>
+      <div class="confirm-actions">
+        <button value="cancel" class="btn-outline sm">Cancel</button>
+        <button value="ok" class="btn-solid sm primary">Apply</button>
+      </div>
+    </form>
+  </dialog>
 
   <script type="module" src="../assets/js/admin-unit.js"></script>
 </body>

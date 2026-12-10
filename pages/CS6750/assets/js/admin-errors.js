@@ -1,14 +1,16 @@
 // Admin — error log (all). Figma frame "Admin — error log (all)".
-import { loadData, chip, wireResetButton, showLoadError } from "./common.js";
+import { loadData, setIssueStatus, chip, esc, wireResetButton, showLoadError } from "./common.js";
 import { renderLogPage } from "./log-page.js";
 
 const LEVEL_TONE = { Error: "red", Warning: "amber", Info: "blue" };
+const STATUS_TONE = { Open: "red", "In progress": "amber", Resolved: "green" };
+const NEXT = { Open: ["In progress", "Start"], "In progress": ["Resolved", "Mark resolved"] };
 
 wireResetButton();
 
 try {
   const data = await loadData();
-  renderLogPage(data, {
+  const page = renderLogPage(data, {
     title: "Error log",
     entries: data.errors,
     filters: [
@@ -20,12 +22,26 @@ try {
     whenChip: (e) => [e.level, LEVEL_TONE[e.level]],
     entryTitle: (e) => e.title,
     entryDetail: (e) => e.detail,
-    trailing: (e) => chip(e.status, e.status === "Open" ? "red" : "green"),
+    entryExtra: (e) => (e.fix && e.status !== "Resolved" ? `<p class="fix"><strong>Suggested fix:</strong> ${esc(e.fix)}</p>` : ""),
+    trailing: (e) => `
+      <div class="issue-status">
+        ${chip(e.status, STATUS_TONE[e.status])}
+        ${NEXT[e.status] ? `<button type="button" class="btn-outline xs" data-key="${esc(e.key)}">${NEXT[e.status][1]}</button>` : ""}
+      </div>`,
     csv: {
       name: "error-log",
-      header: ["Time", "Level", "Message", "Detail", "Status"],
-      row: (e) => [e.time, e.level, e.title, e.detail, e.status],
+      header: ["Time", "Level", "Message", "Detail", "Status", "Suggested fix"],
+      row: (e) => [e.time, e.level, e.title, e.detail, e.status, e.fix],
     },
+  });
+
+  document.getElementById("log").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-key]");
+    if (!btn) return;
+    const entry = data.errors.find((e) => e.key === btn.dataset.key);
+    entry.status = NEXT[entry.status][0];
+    setIssueStatus(entry.key, entry.status);
+    page.rerender();
   });
 } catch (err) {
   showLoadError(err);

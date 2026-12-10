@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Greenhouse Mister – Public – CS 6750</title>
+  <title>Leafway – Public – CS 6750</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
@@ -20,7 +20,7 @@
 
   <main class="screen public">
     <header class="pub-head">
-      <h1>Greenhouse Mister</h1>
+      <h1>Leafway</h1>
       <p class="clock" id="clock"></p>
     </header>
 
@@ -47,49 +47,60 @@
       </div>
     </section>
 
-    <!-- State 1: controls hidden (default) -->
+    <!-- Controls hidden (default) -->
     <section class="card mist-collapsed" id="mist-collapsed" aria-label="Mist" hidden>
-      <div class="summary-text">
-        <p class="eyebrow">Mist</p>
-        <p class="v" id="mist-summary"></p>
+      <div class="mist-row">
+        <div class="summary-text">
+          <p class="eyebrow">Mist</p>
+          <p class="v" id="mist-summary"></p>
+        </div>
+        <button type="button" class="btn-adjust" id="open-controls">
+          <img class="icon" src="../assets/icons/adjust.svg" width="32" height="32" alt="" />Adjust mist
+        </button>
       </div>
-      <button type="button" class="btn-adjust" id="open-controls">
-        <img class="icon" src="../assets/icons/adjust.svg" width="32" height="32" alt="" />Adjust mist
-      </button>
+      <div class="mist-row status-line">
+        <p class="mist-status" id="mist-status" role="status"></p>
+        <button type="button" class="btn-pause" id="pause"></button>
+      </div>
     </section>
 
-    <!-- State 2: controls shown -->
+    <!-- Controls shown -->
     <section class="card mist-expanded" id="mist-expanded" aria-label="Adjust mist" hidden>
       <div class="panel-head">
         <h2>Adjust mist</h2>
-        <button type="button" class="btn-done" id="close-controls">Done</button>
+        <button type="button" class="btn-done" id="apply">Apply</button>
       </div>
       <div class="slider-group">
         <div class="label-row">
           <label for="frequency">Mist frequency</label>
           <output for="frequency" id="frequency-out"></output>
         </div>
-        <input type="range" class="range" id="frequency" min="0" step="1" />
-        <div class="scale"><span>Continuous</span><span>Disabled</span></div>
+        <input type="range" class="range" id="frequency" />
+        <div class="ticks" id="frequency-ticks" aria-hidden="true"></div>
+        <div class="scale"><span>Off</span><span>Always on</span></div>
       </div>
       <div class="slider-group">
         <div class="label-row">
           <label for="strength">Mist strength</label>
           <output for="strength" id="strength-out"></output>
         </div>
-        <input type="range" class="range" id="strength" min="0" step="1" />
+        <input type="range" class="range" id="strength" />
+        <div class="ticks" id="strength-ticks" aria-hidden="true"></div>
         <div class="scale"><span>Light</span><span>Strong</span></div>
       </div>
     </section>
 
-    <!-- State 3: controls locked by admin -->
+    <!-- Locked by staff / stopped by staff / out of service -->
     <section class="card mist-locked" id="mist-locked" aria-label="Mist" hidden>
       <img class="icon" src="../assets/icons/lock-grey.svg" width="48" height="48" alt="" />
       <div class="msg">
-        <strong>Mist controls are paused by staff</strong>
+        <strong id="locked-title"></strong>
         <span id="locked-summary"></span>
+        <span class="help"><img class="icon" src="../assets/icons/phone.svg" width="22" height="22" alt="" /><span id="help-line"></span></span>
       </div>
     </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </main>
 
   <script type="module" src="../assets/js/public.js"></script>
