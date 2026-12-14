@@ -18,7 +18,7 @@
 
   <nav><a href="../../CS6750.html">&larr; CS 6750</a></nav>
   <p id="error" role="alert" hidden>The 3D model could not be loaded.</p>
-  <h3 style="text-align: center;"> 3D model of unit. Drag, zoom in, and rotate. </h3>
+  <h3 style="text-align: center;"> 3D model of unit. Drag, zoom in, and rotate to view it from different angles. </h3>
   <model-viewer
     src="../../../assets/cs6750/scuffedarch_realized.glb"
     alt="3D model of the Leafway unit"
@@ -26,7 +26,8 @@
     camera-controls
     touch-action="pan-y"
     camera-orbit="30deg 65deg 100%"
-    exposure="0.8"
+    environment-image="neutral"
+    exposure="1"
     shadow-intensity="1">
   </model-viewer>
 
@@ -37,19 +38,6 @@
       document.getElementById('error').hidden = false;
     });
 
-    const colors = {
-      'Water mat': '#3f8fd0',
-      'Material.002': '#2c3440', // Panels
-      'Material.003': '#2c3440', // Cube.002
-    };
-    viewer.addEventListener('load', () => {
-      for (const material of viewer.model.materials) {
-        const pbr = material.pbrMetallicRoughness;
-        pbr.setBaseColorFactor(colors[material.name] || '#b9b4a8');
-        pbr.setMetallicFactor(0);
-        pbr.setRoughnessFactor(0.8);
-      }
-    });
   </script>
 
 </body>
